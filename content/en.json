@@ -1,0 +1,23 @@
+{
+  "title": "Alex from Almaty · mak-alex",
+  "description": "An engineer’s home page, all the way from a ZX Spectrum to Foliowake, a home library, and FolioInk, firmware for pocket e-readers.",
+  "language": "Choose language",
+  "display": "Display mode",
+  "crt": "CRT",
+  "pause": "Pause animations",
+  "play": "Enable animations",
+  "power": "Restart CRT",
+  "surprise": "Change the picture on the monitor",
+  "scene": "Evening in Almaty. An old computer, a stack of books and a mug of hot tea against a backdrop of snowy mountains.",
+  "hello": "Hi, I’m Alex",
+  "intro": "I’m an [engineer] from Almaty. It all started with a ZX Spectrum. To this day, whenever I pick up a gadget, I wonder, “What else can this thing do?”",
+  "signal": "I used to write drivers for equipment that monitors TV signal quality. The scanlines on this site are there on purpose.",
+  "story": "That’s how [Viy] came to haunt my e‑reader.",
+  "viy": "On a BOOX Picco, you can read Gogol’s story. Or you can play a horse thief with three nights to unravel the young lady’s secret in FolioInk’s game “Viy. The Black Book”.",
+  "projects": "For fellow readers",
+  "library": "A home library. Your books stay in their folders and archives. You can read them on your phone, too. Or have them read to you.",
+  "firmware": "Firmware for the BOOX Picco and Xteink X4. On the Picco, footnotes open right on the page. Just like the one about Viy.",
+  "mail": "Email me",
+  "city": "Almaty",
+  "ps": "P.S. On the old version of this site, I was thirty. Had been since 2018. I liked that site."
+}

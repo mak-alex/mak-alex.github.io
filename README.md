@@ -1,37 +1,47 @@
-## Welcome to GitHub Pages
+<div align="center">
+  <a href="https://mak-alex.github.io/en/"><img src="assets/almaty.png" width="320" alt="An old monitor, books and a cup of tea in the evening light of Almaty"></a>
+  <h1>Hi, I’m Alex</h1>
+  <p><strong>English</strong> · <a href="README.ru.md">Русский</a> · <a href="README.kk.md">Қазақша</a></p>
+  <p><a href="https://mak-alex.github.io/en/">Visit my home page</a></p>
+</div>
 
-You can use the [editor on GitHub](https://github.com/mak-alex/mak-alex.github.io/edit/master/README.md) to maintain and preview the content for your website in Markdown files.
+I’m an engineer from Almaty. A ZX Spectrum got me into programming. These days I build things for fellow readers.
 
-Whenever you commit to this repository, GitHub Pages will run [Jekyll](https://jekyllrb.com/) to rebuild the pages in your site, from the content in your Markdown files.
+- [Foliowake](https://mak-alex.github.io/foliowake/) turns your folders and archives into a home library that can read aloud.
+- [FolioInk](https://mak-alex.github.io/folioink/) is firmware for the BOOX Picco and Xteink X4. There’s even a game based on Gogol’s *Viy*.
 
-### Markdown
+What was the last book that kept you up till 3 a.m.? [Tell me about it.](mailto:alex-m.a.k@yandex.kz)
 
-Markdown is a lightweight and easy-to-use syntax for styling your writing. It includes conventions for
+## A little about the screen
 
-```markdown
-Syntax highlighted code block
+Press the power button to watch the CRT warm up again. Pause the animations or switch to E-Ink for a still page. Open either footnote to read it in place. For a little surprise, click the monitor in the illustration.
 
-# Header 1
-## Header 2
-### Header 3
+The [home page](https://mak-alex.github.io/) remembers the language you choose. Without JavaScript, you can still read the static pages and follow the links.
 
-- Bulleted
-- List
+<details>
+<summary>Behind the screen · preview and editing</summary>
 
-1. Numbered
-2. List
+### Local preview
 
-**Bold** and _Italic_ and `Code` text
+From the repository root, run
 
-[Link](url) and ![Image](src)
+```sh
+python3 -m http.server 8000
 ```
 
-For more details see [GitHub Flavored Markdown](https://guides.github.com/features/mastering-markdown/).
+Open [localhost:8000](http://localhost:8000/).
 
-### Jekyll Themes
+### Editing the site
 
-Your Pages site will use the layout and styles from the Jekyll theme you have selected in your [repository settings](https://github.com/mak-alex/mak-alex.github.io/settings). The name of this theme is saved in the Jekyll `_config.yml` configuration file.
+Edit the text in [en.json](content/en.json), [ru.json](content/ru.json) or [kk.json](content/kk.json). In `intro` and `story`, enclose one word or phrase in square brackets to link it to a footnote. The three languages share [one HTML template](tools/page.html).
 
-### Support or Contact
+Rebuild the pages, then check that they match the sources.
 
-Having trouble with Pages? Check out our [documentation](https://help.github.com/categories/github-pages-basics/) or [contact support](https://github.com/contact) and we’ll help you sort it out.
+```sh
+node tools/build.mjs
+node tools/build.mjs --check
+```
+
+The build uses only Node.js. No `npm install` or third-party libraries are needed. GitHub Pages serves the generated HTML from the repository root and the `en/`, `ru/` and `kk/` directories. The `.nojekyll` file skips Jekyll processing.
+
+</details>
