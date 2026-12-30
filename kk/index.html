@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#181512">
   <title>Алматылық Алекс · mak-alex</title>
-  <meta name="description" content="Алматылық инженердің жеке парақшасы. ZX Spectrum-нан бастап Foliowake үй кітапханасы мен FolioInk микробағдарламасына дейін.">
+  <meta name="description" content="Алматыға, Алекстің үйіне шайға кел. Мұнда үш шағын әңгіме, тоқсаныншы жылдардағы бөлме және кітап сүйер қауымға арналған екі жобам бар — Foliowake пен FolioInk.">
   <link rel="canonical" href="https://mak-alex.github.io/kk/">
   <link rel="alternate" hreflang="en" href="https://mak-alex.github.io/en/">
   <link rel="alternate" hreflang="ru" href="https://mak-alex.github.io/ru/">
@@ -14,7 +14,7 @@
   <link rel="alternate" hreflang="x-default" href="https://mak-alex.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Алматылық Алекс · mak-alex">
-  <meta property="og:description" content="Алматылық инженердің жеке парақшасы. ZX Spectrum-нан бастап Foliowake үй кітапханасы мен FolioInk микробағдарламасына дейін.">
+  <meta property="og:description" content="Алматыға, Алекстің үйіне шайға кел. Мұнда үш шағын әңгіме, тоқсаныншы жылдардағы бөлме және кітап сүйер қауымға арналған екі жобам бар — Foliowake пен FolioInk.">
   <meta property="og:url" content="https://mak-alex.github.io/kk/">
   <meta property="og:locale" content="kk_KZ">
   <meta property="og:image" content="https://mak-alex.github.io/assets/almaty.png">
@@ -60,6 +60,10 @@
             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1v9M6 4a7.5 7.5 0 1 0 8 0" stroke-linecap="round"/></svg>
           </button>
         </div>
+        <div class="type-size">
+          <button type="button" id="smaller" aria-label="Мәтінді кішірейту" title="Мәтінді кішірейту">A−</button>
+          <button type="button" id="larger" aria-label="Мәтінді үлкейту" title="Мәтінді үлкейту">A+</button>
+        </div>
       </div>
     </header>
     <main>
@@ -69,9 +73,9 @@
             <path d="M1 0h5v1h-5ZM0 1h7v1h-7ZM0 2h2v1h-2ZM5 2h2v1h-2ZM0 3h2v1h-2ZM0 4h2v1h-2ZM0 5h2v1h-2ZM0 6h2v1h-2ZM0 7h2v1h-2ZM5 7h2v1h-2ZM0 8h7v1h-7ZM1 9h5v1h-5ZM9 3h5v1h-5ZM8 4h2v1h-2ZM13 4h2v1h-2ZM13 5h2v1h-2ZM8 6h7v1h-7ZM8 7h2v1h-2ZM13 7h2v1h-2ZM8 8h2v1h-2ZM13 8h2v1h-2ZM9 9h5v1h-5ZM18 3h5v1h-5ZM17 4h6v1h-6ZM17 5h2v1h-2ZM21 5h2v1h-2ZM17 6h2v1h-2ZM21 6h2v1h-2ZM17 7h2v1h-2ZM21 7h2v1h-2ZM16 8h3v1h-3ZM21 8h2v1h-2ZM16 9h2v1h-2ZM21 9h2v1h-2ZM25 3h5v1h-5ZM24 4h2v1h-2ZM29 4h2v1h-2ZM24 5h2v1h-2ZM29 5h2v1h-2ZM24 6h7v1h-7ZM24 7h2v1h-2ZM24 8h2v1h-2ZM29 8h2v1h-2ZM25 9h5v1h-5ZM32 3h2v1h-2ZM37 3h2v1h-2ZM32 4h3v1h-3ZM36 4h3v1h-3ZM32 5h7v1h-7ZM32 6h2v1h-2ZM35 6h1v1h-1ZM37 6h2v1h-2ZM32 7h2v1h-2ZM37 7h2v1h-2ZM32 8h2v1h-2ZM37 8h2v1h-2ZM32 9h2v1h-2ZM37 9h2v1h-2ZM40 0h2v1h-2ZM40 1h2v1h-2ZM40 2h2v1h-2ZM40 3h2v1h-2ZM40 4h2v1h-2ZM40 5h2v1h-2ZM40 8h2v1h-2ZM40 9h2v1h-2ZM48 0h2v1h-2ZM53 0h2v1h-2ZM48 1h3v1h-3ZM52 1h3v1h-3ZM48 2h7v1h-7ZM48 3h2v1h-2ZM51 3h1v1h-1ZM53 3h2v1h-2ZM48 4h2v1h-2ZM51 4h1v1h-1ZM53 4h2v1h-2ZM48 5h2v1h-2ZM53 5h2v1h-2ZM48 6h2v1h-2ZM53 6h2v1h-2ZM48 7h2v1h-2ZM53 7h2v1h-2ZM48 8h2v1h-2ZM53 8h2v1h-2ZM48 9h2v1h-2ZM53 9h2v1h-2ZM57 3h5v1h-5ZM56 4h2v1h-2ZM61 4h2v1h-2ZM56 5h2v1h-2ZM61 5h2v1h-2ZM56 6h7v1h-7ZM56 7h2v1h-2ZM56 8h2v1h-2ZM61 8h2v1h-2ZM57 9h5v1h-5ZM64 3h2v1h-2ZM69 3h2v1h-2ZM64 4h2v1h-2ZM69 4h2v1h-2ZM64 5h2v1h-2ZM69 5h2v1h-2ZM64 6h7v1h-7ZM64 7h2v1h-2ZM69 7h2v1h-2ZM64 8h2v1h-2ZM69 8h2v1h-2ZM64 9h2v1h-2ZM69 9h2v1h-2ZM76 5h7v1h-7ZM76 6h7v1h-7ZM90 0h3v1h-3ZM89 1h5v1h-5ZM88 2h3v1h-3ZM92 2h3v1h-3ZM88 3h2v1h-2ZM93 3h2v1h-2ZM88 4h2v1h-2ZM93 4h2v1h-2ZM88 5h7v1h-7ZM88 6h7v1h-7ZM88 7h2v1h-2ZM93 7h2v1h-2ZM88 8h2v1h-2ZM93 8h2v1h-2ZM88 9h2v1h-2ZM93 9h2v1h-2ZM98 3h5v1h-5ZM97 4h6v1h-6ZM97 5h2v1h-2ZM101 5h2v1h-2ZM97 6h2v1h-2ZM101 6h2v1h-2ZM97 7h2v1h-2ZM101 7h2v1h-2ZM96 8h3v1h-3ZM101 8h2v1h-2ZM96 9h2v1h-2ZM101 9h2v1h-2ZM105 3h5v1h-5ZM104 4h2v1h-2ZM109 4h2v1h-2ZM104 5h2v1h-2ZM109 5h2v1h-2ZM104 6h7v1h-7ZM104 7h2v1h-2ZM104 8h2v1h-2ZM109 8h2v1h-2ZM105 9h5v1h-5ZM112 3h2v1h-2ZM117 3h2v1h-2ZM112 4h2v1h-2ZM116 4h2v1h-2ZM112 5h2v1h-2ZM115 5h2v1h-2ZM112 6h4v1h-4ZM112 7h2v1h-2ZM115 7h2v1h-2ZM112 8h2v1h-2ZM116 8h2v1h-2ZM112 9h2v1h-2ZM117 9h2v1h-2ZM121 3h5v1h-5ZM120 4h2v1h-2ZM125 4h2v1h-2ZM120 5h2v1h-2ZM120 6h2v1h-2ZM120 7h2v1h-2ZM120 8h2v1h-2ZM125 8h2v1h-2ZM121 9h5v1h-5Z"/>
             <path class="cursor" d="M129 9h6v2h-6Z"/>
           </svg></h1>
-          <p>Алматылық <a class="ref" href="#signal">инженермін<sup>[1]</sup></a>. Бәрі <b>ZX Spectrum</b>-нан басталды. Содан бері қолыма қандай құрылғы түссе де, «Мынау тағы не істей алады екен?» деп ойлаймын.</p>
+          <p>Алматылық <a class="ref" href="#signal">инженермін<sup>[1]</sup></a>. Кітаптың бітуіне әлі елу шақты бет бар. Ал сен оны кімге оқуға беретініңді біліп отырсың. Сол сәтті жақсы көремін.</p>
           <aside id="signal"><strong>[1]</strong> Кезінде телехабар сапасын бақылайтын аспаптарға драйвер жазғанмын. Ал мына сайттағы жолақтарды әдейі қостым.</aside>
-          <p>Сөйтіп, электронды кітабыма <a class="ref" href="#viy">Вий<sup>[2]</sup></a> қоныстанды.</p>
+          <p>Бағдарламалауға <b>ZX Spectrum</b>-ның арқасында әуестендім. Енді, міне, электронды кітабыма <a class="ref" href="#viy">Вий<sup>[2]</sup></a> қоныстанды.</p>
           <aside id="viy"><strong>[2]</strong> BOOX Picco-да Гогольдің повесін оқуға болады. Ал FolioInk-тегі «Вий. Қара кітап» ойынында жылқы ұрысының рөліне еніп, үш түнде панночканың құпиясын аша аласың.</aside>
           <p class="welcome" hidden>
             <button type="button" aria-label="Монитордағы суретті өзгерту" title="Монитордағы суретті өзгерту" aria-pressed="false">
@@ -79,12 +83,16 @@
             </button>
             <span></span>
           </p>
-          <button type="button" class="enter-room" aria-haspopup="dialog" aria-controls="room" hidden>Бөлмеге кіру →</button>
+          <button type="button" class="enter-room" aria-haspopup="dialog" aria-controls="room" hidden>Мониторды басшы. 1998 жылға бір сәт оралайық па?</button>
         </div>
         <figure>
           <img class="fallback" src="../assets/almaty.png" width="768" height="524" alt="Алматыдағы кеш. Қарлы таулардың аясында ескі компьютер, бір десте кітап пен бір шыны ыстық шай тұр.">
-          <button type="button" id="scene" aria-label="Бөлмеге кіру" aria-describedby="scene-description" aria-haspopup="dialog" aria-controls="room" hidden>
+          <button type="button" id="scene" aria-label="1998 жылғы бөлмеге кіру үшін мониторды бас" aria-describedby="scene-description" aria-haspopup="dialog" aria-controls="room" hidden>
             <canvas width="192" height="145" aria-hidden="true"></canvas>
+            <svg class="hand" aria-hidden="true" viewBox="0 0 19 21" shape-rendering="crispEdges">
+              <path fill="#291711" d="M5 1h4v6h3v1h3v1h3v2h1v6h-2v3H6v-3H4v-2H2v-2H0V9h4V2h1z"/>
+              <path fill="#ffedbd" d="M6 3h1v9h2V9h1v3h2v-2h1v3h2v-2h1v1h1v4h-2v2H8v-2H6v-2H4v-2H2v-1h2v1h2z"/>
+            </svg>
           </button>
           <figcaption>
             <span class="sr-only" id="scene-description">Алматыдағы кеш. Қарлы таулардың аясында ескі компьютер, бір десте кітап пен бір шыны ыстық шай тұр.</span>
@@ -109,26 +117,51 @@
           </figcaption>
         </figure>
       </section>
+      <section class="bookshelf" aria-labelledby="shelf-title" hidden>
+        <h2 id="shelf-title">Біздің кітап сөреміз</h2>
+        <p>Мен бастайын. Мына үш шағын әңгімені бір шыны шай ішкенше оқып шығасың. Қалағаныңды таңда. Оқып отырып біреу есіңе түссе, әңгімені соған да жібер.</p>
+        <div class="stories">
+            <a href="#1998/cups" aria-haspopup="dialog" aria-controls="room">
+              <img src="../assets/cups.svg" width="64" height="48" alt="">
+              <b>Екі кесе</b>
+              <span>Оқу <span aria-hidden="true">→</span></span>
+            </a>
+            <a href="#1998/tape" aria-haspopup="dialog" aria-controls="room">
+              <img src="../assets/tape.svg" width="64" height="48" alt="">
+              <b>А беті</b>
+              <span>Оқу <span aria-hidden="true">→</span></span>
+            </a>
+            <a href="#1998/tram" aria-haspopup="dialog" aria-controls="room">
+              <img src="../assets/tram.svg" width="64" height="48" alt="">
+              <b>Таңғы бес қырық</b>
+              <span>Оқу <span aria-hidden="true">→</span></span>
+            </a>
+        </div>
+      </section>
       <section aria-labelledby="projects">
-        <h2 id="projects">Кітап сүйетіндерге</h2>
+        <h2 id="projects">Кітаптарың жаныңда болсын</h2>
         <div class="projects">
           <article>
             <canvas width="26" height="26" aria-hidden="true"></canvas>
             <h3><a href="https://mak-alex.github.io/foliowake/kk/">Foliowake<svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 11L11 1M2 1h9v9"/></svg></a></h3>
-            <p>Үй кітапханасы. Кітаптарың өз қалталарың мен мұрағаттарыңда қала береді. Телефоннан да оқи аласың. Қаласаң, тыңдайсың.</p>
+            <p>Кітапты дауыстап оқып беретін үй кітапханасы. Рұқсат берсең, жақындарың да кітаптарыңды браузерден оқи алады.</p>
           </article>
           <article>
             <canvas width="26" height="26" aria-hidden="true"></canvas>
             <h3><a href="https://mak-alex.github.io/folioink/kk/">FolioInk<svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 11L11 1M2 1h9v9"/></svg></a></h3>
-            <p>BOOX Picco мен Xteink X4-ке арналған микробағдарлама. Picco-да түсіндірмелер сол бетте ашылады. Осы беттегі Вий туралы түсіндірме сияқты.</p>
+            <p>BOOX Picco мен Xteink X4-ке арналған микробағдарлама. Жолға шығарда үй кітапханаңнан келесі томды Picco-ға жүктеп аласың.</p>
           </article>
         </div>
       </section>
     </main>
     <footer>
+      <div class="farewell">
+        <p>Ал сен маған қай кітапты ұсынар едің? Атауын ғана жазсаң да болады. Қаласаң, сол кітаптың сені қалай тапқанын айтып берші.</p>
+        <p>Бүгін «Оқып көрші, мынау өзіміз ғой!» дейтін адамың болмаса, маған жаз. Сені мұнда әрдайым қуана қарсы аламын.</p>
+      </div>
       <div class="contacts">
         <a href="mailto:alex-m.a.k@yandex.kz">
-          <svg viewBox="0 0 18 15" aria-hidden="true"><path d="M1 2h16v11H1zM1 3l8 6 8-6"/></svg>Маған хат жаз
+          <svg viewBox="0 0 18 15" aria-hidden="true"><path d="M1 2h16v11H1zM1 3l8 6 8-6"/></svg>Алекске хат жазу
         </a>
         <a href="https://github.com/mak-alex/">GitHub<svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 11L11 1M2 1h9v9"/></svg></a>
         <span class="local">
@@ -136,12 +169,13 @@
           Алматы <time></time>
         </span>
       </div>
+      <p class="comfort">Бәрі жақсы болады. Тағы келіп тұр.</p>
       <p class="ps">P. S. Сайттың бұрынғы нұсқасында жасым отызда еді. Сонау 2018 жылдан бері. Жақсы сайт еді ғой.</p>
     </footer>
   </div>
   <div class="glass" aria-hidden="true"></div>
   <div class="beam" aria-hidden="true"></div>
-  <dialog id="room" aria-label="Алматыдағы кеш, 1998 жыл">
+  <dialog id="room" aria-label="Алматы, 1998 жыл">
     <div class="interior">
       <canvas id="furniture" aria-hidden="true"></canvas>
       <div id="tube">
@@ -151,6 +185,6 @@
     <canvas class="approach" width="192" height="145" aria-hidden="true"></canvas>
     <button type="button" class="leave" autofocus>← Бетке оралу</button>
   </dialog>
-  <script type="application/json" id="stories">{"enter":"Бөлмеге кіру","exit":"Бетке оралу","room":"Алматыдағы кеш, 1998 жыл","welcome":"Кіре ғой. Шай әлі ыстық.","cat":"Мысықты сипау","shelf":"Үй кітапханасы","reader":"Қалталық ридер","back":"Артқа","next":"Келесі","prev":"Алдыңғы","project":"Жоба сайты","libraryIntro":"Foliowake кітаптарың сақталған қалталарды кітапханаға айналдырады. Сөреден кітап таңда.","inkIntro":"BOOX Picco-дағы FolioInk арқылы түсіндірмені сол беттен шықпай оқи аласың.","light":"Үстел шамы","note":"Түсіндірме","books":[{"title":"Екі кесе","first":"Анам [сервантта] екі жұқа кесе сақтайтын. Қонаққа деп. Өзіміз шайды саптыаяқпен ішетінбіз.","second":"Бір күні таңертең сыртқа шығып, қоңырауды бастым. «Анашым, бұл мен ғой. Саған қонаққа келдім».","note":"Бірінші сыныпта ермексаздан жасаған кірпім қант салғышты күзететін."},{"title":"А беті","first":"Кассета бос еді. [Сыртында] «Біздің ауланың үні. 98-дің жазы» деп жазылыпты.","second":"«Үні қайда?» Ағам микрофонды көтерді. «Сен әткеншек теп. Мен сықырын жазып алайын».","note":"Орындаушылар тізімінде бірінші болып аула сыпырушының иті тұр еді."},{"title":"Таңғы бес қырық","first":"Атам зейнетке шыққалы бір жыл өтсе де, [оятқышын] таңғы бес қырыққа қоятын.","second":"5:45-те анам алғашқы трамвайды айдап өтетін. Атам терезеден қол бұлғайтын. «Ата, ертең мені де оятшы».","note":"Сағат үш минут алда жүретін. Атам «Ол да толқып жүр ғой» дейтін."}]}</script>
+  <script type="application/json" id="stories">{"enter":"1998 жылғы бөлмеге кіру үшін мониторды бас","exit":"Бетке оралу","room":"Алматы, 1998 жыл","welcome":"Кіре ғой. Шай әлі ыстық.","start":"Нені ашайық?","cat":"Мысықты сипау","shelf":"Үй кітапханасы","reader":"Қалталық ридер","back":"Артқа","next":"Келесі","prev":"Алдыңғы","project":"Жоба сайты","libraryIntro":"Мынау менің Foliowake-тегі сөрем. Қай әңгімеден бастаймыз?","inkIntro":"Асты сызылған сөзді бас. Түсіндірме FolioInk орнатылған Picco-дағыдай осы бетте ашылады.","light":"Үстел шамы","note":"Түсіндірме","books":[{"title":"Екі кесе","first":"Анам [сервантта] екі жұқа кесе сақтайтын. Қонаққа деп. Өзіміз шайды саптыаяқпен ішетінбіз.","second":"Бір күні таңертең сыртқа шығып, қоңырауды бастым. «Анашым, бұл мен ғой. Саған қонаққа келдім».","note":"Бірінші сыныпта ермексаздан жасаған кірпім қант салғышты күзететін."},{"title":"А беті","first":"Кассета бос еді. [Сыртында] «Біздің ауланың үні. 98-дің жазы» деп жазылыпты.","second":"«Үні қайда?» Ағам микрофонды көтерді. «Сен әткеншек теп. Мен сықырын жазып алайын».","note":"Орындаушылар тізімінде бірінші болып аула сыпырушының иті тұр еді."},{"title":"Таңғы бес қырық","first":"Атам зейнетке шыққалы бір жыл өтсе де, [оятқышын] таңғы бес қырыққа қоятын.","second":"5:45-те анам алғашқы трамвайды айдап өтетін. Атам терезеден қол бұлғайтын. «Ата, ертең мені де оятшы».","note":"Сағат үш минут алда жүретін. Атам «Ол да толқып жүр ғой» дейтін."}],"copyStory":"Сілтемені көшіру","copied":"Сілтеме көшірілді"}</script>
 </body>
 </html>

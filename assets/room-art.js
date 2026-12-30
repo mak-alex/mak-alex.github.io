@@ -195,7 +195,7 @@ window.makeInterior = function makeInterior(canvas) {
     ctx.globalAlpha = 1;
   }
 
-  function paint(time, motion, lightOn) {
+  function paint(time, motion, lightOn, light, ink) {
     lit = lightOn;
     seed = 275;
     room();
@@ -205,10 +205,10 @@ window.makeInterior = function makeInterior(canvas) {
       ctx.rect(0, 0, w, desk);
       ctx.clip();
       ctx.translate(0, Math.min(0, top - 119));
-      window.paintRoomSides(ctx, w, h, x, 10, Math.max(154, top + 35), time, motion, lit);
+      window.paintRoomSides(ctx, w, h, x, 10, Math.max(154, top + 35), time, motion, lit, light);
       ctx.restore();
     } else {
-      window.paintRoomSides(ctx, w, h, x, half, desk, time, motion, lit);
+      window.paintRoomSides(ctx, w, h, x, half, desk, time, motion, lit, light);
     }
     cabinet();
     keyboard();
@@ -221,6 +221,7 @@ window.makeInterior = function makeInterior(canvas) {
     shade.addColorStop(0, '#180d1700');
     shade.addColorStop(1, '#10091886');
     rect(0, 0, w, h, shade);
+    if (ink) window.printOnPaper(ctx, true);
   }
   return { layout, paint };
 };

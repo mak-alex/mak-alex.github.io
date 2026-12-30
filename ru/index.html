@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#181512">
   <title>Алекс из Алматы · mak-alex</title>
-  <meta name="description" content="Домашняя страница инженера из Алматы. От ZX Spectrum до домашней библиотеки Foliowake и прошивки для читалок FolioInk.">
+  <meta name="description" content="Заходи на чай к Алексу из Алматы. Три коротких рассказа, комната из девяностых и две мои книжные затеи — Foliowake и FolioInk.">
   <link rel="canonical" href="https://mak-alex.github.io/ru/">
   <link rel="alternate" hreflang="en" href="https://mak-alex.github.io/en/">
   <link rel="alternate" hreflang="ru" href="https://mak-alex.github.io/ru/">
@@ -14,7 +14,7 @@
   <link rel="alternate" hreflang="x-default" href="https://mak-alex.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Алекс из Алматы · mak-alex">
-  <meta property="og:description" content="Домашняя страница инженера из Алматы. От ZX Spectrum до домашней библиотеки Foliowake и прошивки для читалок FolioInk.">
+  <meta property="og:description" content="Заходи на чай к Алексу из Алматы. Три коротких рассказа, комната из девяностых и две мои книжные затеи — Foliowake и FolioInk.">
   <meta property="og:url" content="https://mak-alex.github.io/ru/">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:image" content="https://mak-alex.github.io/assets/almaty.png">
@@ -60,6 +60,10 @@
             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1v9M6 4a7.5 7.5 0 1 0 8 0" stroke-linecap="round"/></svg>
           </button>
         </div>
+        <div class="type-size">
+          <button type="button" id="smaller" aria-label="Уменьшить текст" title="Уменьшить текст">A−</button>
+          <button type="button" id="larger" aria-label="Увеличить текст" title="Увеличить текст">A+</button>
+        </div>
       </div>
     </header>
     <main>
@@ -69,9 +73,9 @@
             <path d="M0 0h7v1h-7ZM0 1h7v1h-7ZM0 2h2v1h-2ZM5 2h2v1h-2ZM0 3h2v1h-2ZM5 3h2v1h-2ZM0 4h2v1h-2ZM5 4h2v1h-2ZM0 5h2v1h-2ZM5 5h2v1h-2ZM0 6h2v1h-2ZM5 6h2v1h-2ZM0 7h2v1h-2ZM5 7h2v1h-2ZM0 8h2v1h-2ZM5 8h2v1h-2ZM0 9h2v1h-2ZM5 9h2v1h-2ZM8 3h6v1h-6ZM8 4h7v1h-7ZM8 5h2v1h-2ZM13 5h2v1h-2ZM8 6h2v1h-2ZM13 6h2v1h-2ZM8 7h2v1h-2ZM13 7h2v1h-2ZM8 8h7v1h-7ZM8 9h6v1h-6ZM8 10h2v1h-2ZM8 11h2v1h-2ZM8 12h2v1h-2ZM16 3h2v1h-2ZM21 3h2v1h-2ZM16 4h2v1h-2ZM20 4h3v1h-3ZM16 5h2v1h-2ZM19 5h4v1h-4ZM16 6h4v1h-4ZM21 6h2v1h-2ZM16 7h3v1h-3ZM21 7h2v1h-2ZM16 8h2v1h-2ZM21 8h2v1h-2ZM16 9h2v1h-2ZM21 9h2v1h-2ZM24 3h6v1h-6ZM24 4h2v1h-2ZM29 4h2v1h-2ZM24 5h2v1h-2ZM29 5h2v1h-2ZM24 6h6v1h-6ZM24 7h2v1h-2ZM29 7h2v1h-2ZM24 8h2v1h-2ZM29 8h2v1h-2ZM24 9h6v1h-6ZM33 3h5v1h-5ZM32 4h2v1h-2ZM37 4h2v1h-2ZM32 5h2v1h-2ZM37 5h2v1h-2ZM32 6h7v1h-7ZM32 7h2v1h-2ZM32 8h2v1h-2ZM37 8h2v1h-2ZM33 9h5v1h-5ZM40 3h6v1h-6ZM40 4h6v1h-6ZM42 5h2v1h-2ZM42 6h2v1h-2ZM42 7h2v1h-2ZM42 8h2v1h-2ZM42 9h2v1h-2ZM47 8h2v1h-2ZM47 9h2v1h-2ZM48 10h1v1h-1ZM47 11h1v1h-1ZM56 3h6v1h-6ZM55 4h2v1h-2ZM60 4h2v1h-2ZM55 5h2v1h-2ZM60 5h2v1h-2ZM56 6h6v1h-6ZM57 7h2v1h-2ZM60 7h2v1h-2ZM56 8h2v1h-2ZM60 8h2v1h-2ZM55 9h2v1h-2ZM60 9h2v1h-2ZM69 0h3v1h-3ZM68 1h5v1h-5ZM67 2h3v1h-3ZM71 2h3v1h-3ZM67 3h2v1h-2ZM72 3h2v1h-2ZM67 4h2v1h-2ZM72 4h2v1h-2ZM67 5h7v1h-7ZM67 6h7v1h-7ZM67 7h2v1h-2ZM72 7h2v1h-2ZM67 8h2v1h-2ZM72 8h2v1h-2ZM67 9h2v1h-2ZM72 9h2v1h-2ZM77 3h5v1h-5ZM76 4h6v1h-6ZM76 5h2v1h-2ZM80 5h2v1h-2ZM76 6h2v1h-2ZM80 6h2v1h-2ZM76 7h2v1h-2ZM80 7h2v1h-2ZM75 8h3v1h-3ZM80 8h2v1h-2ZM75 9h2v1h-2ZM80 9h2v1h-2ZM84 3h5v1h-5ZM83 4h2v1h-2ZM88 4h2v1h-2ZM83 5h2v1h-2ZM88 5h2v1h-2ZM83 6h7v1h-7ZM83 7h2v1h-2ZM83 8h2v1h-2ZM88 8h2v1h-2ZM84 9h5v1h-5ZM91 3h2v1h-2ZM96 3h2v1h-2ZM91 4h2v1h-2ZM95 4h2v1h-2ZM91 5h2v1h-2ZM94 5h2v1h-2ZM91 6h4v1h-4ZM91 7h2v1h-2ZM94 7h2v1h-2ZM91 8h2v1h-2ZM95 8h2v1h-2ZM91 9h2v1h-2ZM96 9h2v1h-2ZM100 3h5v1h-5ZM99 4h2v1h-2ZM104 4h2v1h-2ZM99 5h2v1h-2ZM99 6h2v1h-2ZM99 7h2v1h-2ZM99 8h2v1h-2ZM104 8h2v1h-2ZM100 9h5v1h-5Z"/>
             <path class="cursor" d="M108 9h6v2h-6Z"/>
           </svg></h1>
-          <p>Я <a class="ref" href="#signal">инженер<sup>[1]</sup></a> из Алматы. Всё началось с <b>ZX Spectrum</b>. С тех пор у меня к любой железке один и тот же вопрос — а что ещё она умеет?</p>
+          <p>Я <a class="ref" href="#signal">инженер<sup>[1]</sup></a> из Алматы. Люблю тот момент, когда до конца книги ещё полсотни страниц, а ты уже знаешь, кому дашь её почитать.</p>
           <aside id="signal"><strong>[1]</strong> Я писал драйверы для приборов, которые следят за качеством телеэфира. А полоски на этом сайте добавил специально.</aside>
-          <p>Так в моей читалке и завёлся <a class="ref" href="#viy">Вий<sup>[2]</sup></a>.</p>
+          <p>С <b>ZX Spectrum</b> началась моя любовь к программированию. А теперь в моей читалке завёлся <a class="ref" href="#viy">Вий<sup>[2]</sup></a>.</p>
           <aside id="viy"><strong>[2]</strong> На BOOX Picco можно открыть повесть Гоголя. А можно выбрать конокрада и за три ночи разгадать тайну панночки. Это игра «Вий. Чёрная книга» в FolioInk.</aside>
           <p class="welcome" hidden>
             <button type="button" aria-label="Сменить картинку на мониторе" title="Сменить картинку на мониторе" aria-pressed="false">
@@ -79,12 +83,16 @@
             </button>
             <span></span>
           </p>
-          <button type="button" class="enter-room" aria-haspopup="dialog" aria-controls="room" hidden>Войти в комнату →</button>
+          <button type="button" class="enter-room" aria-haspopup="dialog" aria-controls="room" hidden>Нажми на монитор. Заглянем в 1998-й?</button>
         </div>
         <figure>
           <img class="fallback" src="../assets/almaty.png" width="768" height="524" alt="Вечер в Алматы. На фоне заснеженных гор старый компьютер, стопка книг и кружка горячего чая.">
-          <button type="button" id="scene" aria-label="Войти в комнату" aria-describedby="scene-description" aria-haspopup="dialog" aria-controls="room" hidden>
+          <button type="button" id="scene" aria-label="Нажми на монитор, чтобы войти в комнату 1998 года" aria-describedby="scene-description" aria-haspopup="dialog" aria-controls="room" hidden>
             <canvas width="192" height="145" aria-hidden="true"></canvas>
+            <svg class="hand" aria-hidden="true" viewBox="0 0 19 21" shape-rendering="crispEdges">
+              <path fill="#291711" d="M5 1h4v6h3v1h3v1h3v2h1v6h-2v3H6v-3H4v-2H2v-2H0V9h4V2h1z"/>
+              <path fill="#ffedbd" d="M6 3h1v9h2V9h1v3h2v-2h1v3h2v-2h1v1h1v4h-2v2H8v-2H6v-2H4v-2H2v-1h2v1h2z"/>
+            </svg>
           </button>
           <figcaption>
             <span class="sr-only" id="scene-description">Вечер в Алматы. На фоне заснеженных гор старый компьютер, стопка книг и кружка горячего чая.</span>
@@ -109,26 +117,51 @@
           </figcaption>
         </figure>
       </section>
+      <section class="bookshelf" aria-labelledby="shelf-title" hidden>
+        <h2 id="shelf-title">Наша книжная полка</h2>
+        <p>Начну я. Вот три коротких рассказа на одну чашку чая. Если за чтением вспомнишь кого-то, отправь ему эту историю.</p>
+        <div class="stories">
+            <a href="#1998/cups" aria-haspopup="dialog" aria-controls="room">
+              <img src="../assets/cups.svg" width="64" height="48" alt="">
+              <b>Две чашки</b>
+              <span>Читать <span aria-hidden="true">→</span></span>
+            </a>
+            <a href="#1998/tape" aria-haspopup="dialog" aria-controls="room">
+              <img src="../assets/tape.svg" width="64" height="48" alt="">
+              <b>Сторона А</b>
+              <span>Читать <span aria-hidden="true">→</span></span>
+            </a>
+            <a href="#1998/tram" aria-haspopup="dialog" aria-controls="room">
+              <img src="../assets/tram.svg" width="64" height="48" alt="">
+              <b>Пять сорок</b>
+              <span>Читать <span aria-hidden="true">→</span></span>
+            </a>
+        </div>
+      </section>
       <section aria-labelledby="projects">
-        <h2 id="projects">Для тех, кто читает</h2>
+        <h2 id="projects">Чтобы книги были рядом</h2>
         <div class="projects">
           <article>
             <canvas width="26" height="26" aria-hidden="true"></canvas>
             <h3><a href="https://mak-alex.github.io/foliowake/ru/">Foliowake<svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 11L11 1M2 1h9v9"/></svg></a></h3>
-            <p>Домашняя библиотека. Книги остаются в твоих папках и архивах, а читать их можно и с телефона. Или слушать.</p>
+            <p>Домашняя библиотека, которая читает вслух. Можно дать близким доступ к книгам, и они смогут читать их в браузере.</p>
           </article>
           <article>
             <canvas width="26" height="26" aria-hidden="true"></canvas>
             <h3><a href="https://mak-alex.github.io/folioink/ru/">FolioInk<svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 11L11 1M2 1h9v9"/></svg></a></h3>
-            <p>Прошивка для BOOX Picco и Xteink X4. На Picco сноски открываются прямо на странице. Как здесь, про Вия.</p>
+            <p>Прошивка для BOOX Picco и Xteink X4. Собираясь в дорогу, можно прямо с Picco заглянуть в домашнюю библиотеку за следующим томом.</p>
           </article>
         </div>
       </section>
     </main>
     <footer>
+      <div class="farewell">
+        <p>А какую книгу ты посоветуешь мне? Можешь прислать одно название. А если хочешь, расскажи, как эта книга тебя нашла.</p>
+        <p>Если сегодня некому сказать «Почитай, это же мы», напиши мне. Здесь тебе всегда рады.</p>
+      </div>
       <div class="contacts">
         <a href="mailto:alex-m.a.k@yandex.kz">
-          <svg viewBox="0 0 18 15" aria-hidden="true"><path d="M1 2h16v11H1zM1 3l8 6 8-6"/></svg>Написать мне
+          <svg viewBox="0 0 18 15" aria-hidden="true"><path d="M1 2h16v11H1zM1 3l8 6 8-6"/></svg>Написать Алексу
         </a>
         <a href="https://github.com/mak-alex/">GitHub<svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 11L11 1M2 1h9v9"/></svg></a>
         <span class="local">
@@ -136,12 +169,13 @@
           Алматы <time></time>
         </span>
       </div>
+      <p class="comfort">Всё будет хорошо. Заходи ещё.</p>
       <p class="ps">P. S. На прошлой версии сайта мне было тридцать. С 2018 года. Хороший был сайт.</p>
     </footer>
   </div>
   <div class="glass" aria-hidden="true"></div>
   <div class="beam" aria-hidden="true"></div>
-  <dialog id="room" aria-label="Вечер в Алматы, 1998">
+  <dialog id="room" aria-label="Алматы, 1998">
     <div class="interior">
       <canvas id="furniture" aria-hidden="true"></canvas>
       <div id="tube">
@@ -151,6 +185,6 @@
     <canvas class="approach" width="192" height="145" aria-hidden="true"></canvas>
     <button type="button" class="leave" autofocus>← Вернуться на страницу</button>
   </dialog>
-  <script type="application/json" id="stories">{"enter":"Войти в комнату","exit":"Вернуться на страницу","room":"Вечер в Алматы, 1998","welcome":"Заходи. Чай ещё горячий.","cat":"Погладить кота","shelf":"Домашняя библиотека","reader":"Карманная читалка","back":"Назад","next":"Дальше","prev":"К началу","project":"Сайт проекта","libraryIntro":"В Foliowake твои папки с книгами становятся библиотекой. Выбирай книгу с полки.","inkIntro":"В FolioInk на BOOX Picco можно прочитать сноску прямо там, где ты её встретил.","light":"Настольная лампа","note":"Сноска","books":[{"title":"Две чашки","first":"Мама хранила в [серванте] две тонкие фарфоровые чашки. Для гостей. Мы пили чай из кружек.","second":"Однажды утром я вышел на лестницу и позвонил в дверь. «Мам, это я. Я к тебе в гости».","note":"Мой пластилиновый ёж с первого класса сторожил сахарницу."},{"title":"Сторона А","first":"Кассета была пустая. На [наклейке] было написано «Звуки нашего двора. Лето 98-го».","second":"«А где звуки?» Брат поднял микрофон. «Ты садись на качели. Я запишу, как они скрипят».","note":"В списке исполнителей первым стоял пёс нашего дворника."},{"title":"Пять сорок","first":"Дед уже год как вышел на пенсию. А [будильник] всё равно ставил на пять сорок утра.","second":"В 5:45 мама вела мимо дома первый трамвай. Дед махал ей из окна. «Дед, завтра и меня разбуди».","note":"Будильник спешил на три минуты. Дед говорил, что он просто волнуется."}]}</script>
+  <script type="application/json" id="stories">{"enter":"Нажми на монитор, чтобы войти в комнату 1998 года","exit":"Вернуться на страницу","room":"Алматы, 1998","welcome":"Заходи. Чай ещё горячий.","start":"Что откроем?","cat":"Погладить кота","shelf":"Домашняя библиотека","reader":"Карманная читалка","back":"Назад","next":"Дальше","prev":"К началу","project":"Сайт проекта","libraryIntro":"Вот моя полка в Foliowake. С какого рассказа начнём?","inkIntro":"Нажми на подчёркнутое слово. Сноска откроется тут же, как на Picco с FolioInk.","light":"Настольная лампа","note":"Сноска","books":[{"title":"Две чашки","first":"Мама хранила в [серванте] две тонкие фарфоровые чашки. Для гостей. Мы пили чай из кружек.","second":"Однажды утром я вышел на лестницу и позвонил в дверь. «Мам, это я. Я к тебе в гости».","note":"Мой пластилиновый ёж с первого класса сторожил сахарницу."},{"title":"Сторона А","first":"Кассета была пустая. На [наклейке] было написано «Звуки нашего двора. Лето 98-го».","second":"«А где звуки?» Брат поднял микрофон. «Ты садись на качели. Я запишу, как они скрипят».","note":"В списке исполнителей первым стоял пёс нашего дворника."},{"title":"Пять сорок","first":"Дед уже год как вышел на пенсию. А [будильник] всё равно ставил на пять сорок утра.","second":"В 5:45 мама вела мимо дома первый трамвай. Дед махал ей из окна. «Дед, завтра и меня разбуди».","note":"Будильник спешил на три минуты. Дед говорил, что он просто волнуется."}],"copyStory":"Скопировать ссылку","copied":"Ссылка скопирована"}</script>
 </body>
 </html>

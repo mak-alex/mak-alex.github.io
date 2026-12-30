@@ -20,6 +20,7 @@
     }
   }
   root.dataset.mode = settings.read('mode') === 'ink' ? 'ink' : 'crt';
+  root.dataset.size = Math.min(2, Math.max(-1, parseInt(settings.read('size'), 10) || 0));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   root.dataset.motion = reduce ? 'off' : settings.read('motion') || 'on';
   if (root.dataset.mode === 'crt' && root.dataset.motion === 'on') root.classList.add('starting');

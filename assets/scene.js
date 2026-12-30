@@ -1,3 +1,25 @@
+// Dither the finished colour layers together, so there are no seams between
+// the sky, furniture and computer.
+window.printOnPaper = function printOnPaper(brush, interior = false) {
+  const { width, height } = brush.canvas;
+  const pixels = brush.getImageData(0, 0, width, height);
+  const p = pixels.data;
+  // Keep extra midtones in the darker full-size room.
+  const levels = interior ? 7 : 4;
+  const bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  for (let i = 0; i < p.length; i += 4) {
+    const x = (i / 4) % width;
+    const y = Math.floor(i / 4 / width);
+    const luminance = (p[i] * 0.3 + p[i + 1] * 0.59 + p[i + 2] * 0.11) / 242;
+    const level = Math.floor(levels * (interior ? Math.pow(luminance, .81) : luminance) + bayer[(x % 4) + 4 * (y % 4)] / 16);
+    const v = Math.min(1, level / levels);
+    p[i] = 34 + 206 * v;
+    p[i + 1] = 33 + 203 * v;
+    p[i + 2] = 29 + 194 * v;
+  }
+  brush.putImageData(pixels, 0, 0);
+};
+
 // Original pixel art for the home page. Only the live details change between frames.
 window.createAlmatyScene = function createAlmatyScene(scene, booksCanvas, readerCanvas) {
   "use strict";
@@ -517,26 +539,6 @@ window.createAlmatyScene = function createAlmatyScene(scene, booksCanvas, reader
     box(19, 16, 1, 3, light);
   }
 
-  // Dither the finished colour layers together, so there are no seams between
-  // the sky, furniture and computer. This runs on a theme change or a tap only.
-  function printOnPaper() {
-    const { width, height } = brush.canvas;
-    const pixels = brush.getImageData(0, 0, width, height);
-    const p = pixels.data;
-    const bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
-    for (let i = 0; i < p.length; i += 4) {
-      const x = (i / 4) % width;
-      const y = Math.floor(i / 4 / width);
-      const luminance = (p[i] * 0.3 + p[i + 1] * 0.59 + p[i + 2] * 0.11) / 242;
-      const level = Math.floor(4 * luminance + bayer[(x % 4) + 4 * (y % 4)] / 16);
-      const v = Math.min(1, level / 4);
-      p[i] = 34 + 206 * v;
-      p[i + 1] = 33 + 203 * v;
-      p[i + 2] = 29 + 194 * v;
-    }
-    brush.putImageData(pixels, 0, 0);
-  }
-
   function layer(canvas) {
     brush = canvas.getContext("2d");
     brush.setTransform(1, 0, 0, 1, 0, headroom);
@@ -571,7 +573,7 @@ window.createAlmatyScene = function createAlmatyScene(scene, booksCanvas, reader
       canvas.width = canvas.height = 26;
       brush = canvas.getContext("2d", { willReadFrequently: true });
       draw();
-      if (ink) printOnPaper();
+      if (ink) window.printOnPaper(brush);
     }
   }
 
@@ -651,7 +653,7 @@ window.createAlmatyScene = function createAlmatyScene(scene, booksCanvas, reader
     brush.drawImage(desk, 0, -headroom);
     steam();
     terminal();
-    if (ink) printOnPaper();
+    if (ink) window.printOnPaper(brush);
   }
 
   // Ten frames per second suit these tiny sprites. Don't wake up the

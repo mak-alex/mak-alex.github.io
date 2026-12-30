@@ -1,4 +1,4 @@
-window.connectRoom = function connectRoom(picture) {
+window.connectRoom = function connectRoom(picture, light, timeLabel) {
   const dialog = document.querySelector('#room');
   const stage = dialog.querySelector('.interior');
   const tube = dialog.querySelector('#tube');
@@ -9,11 +9,16 @@ window.connectRoom = function connectRoom(picture) {
   const interior = window.makeInterior(dialog.querySelector('#furniture'));
   const copy = JSON.parse(document.querySelector('#stories').textContent);
   const projects = document.querySelectorAll('.projects article');
+  const shelf = document.querySelector('.bookshelf');
+  const stories = [...shelf.querySelectorAll('a')];
+  const controls = document.querySelector('.controls');
+  const typeSize = controls.querySelector('.type-size');
+  let trigger = picture, viaStory = false;
   let lampOn = true;
   const lamp = hotspot(copy.light, () => {
     lampOn = !lampOn;
     lamp.setAttribute('aria-pressed', String(lampOn));
-    interior.paint(seconds, motion(), lampOn);
+    paint();
   });
   lamp.setAttribute('aria-pressed', 'true');
   const power = hotspot(copy.exit, exit);
@@ -30,8 +35,21 @@ window.connectRoom = function connectRoom(picture) {
   });
   let glass, destination, zoom, pose = 0, timer, seconds = 0;
   let view = 'home', book = 0, page = 0, fromShelf = false;
-  const motion = () => document.documentElement.dataset.motion === 'on' &&
-    document.documentElement.dataset.mode === 'crt';
+  const ink = () => document.documentElement.dataset.mode === 'ink';
+  const allowTransitions = () => document.documentElement.dataset.motion === 'on';
+  const motion = () => allowTransitions() && !ink();
+
+  function paint() {
+    interior.paint(seconds, motion(), lampOn, light, ink());
+  }
+
+  const clock = element('span', 'room-clock', timeLabel);
+  clock.setAttribute('aria-live', 'off');
+  function syncRoom(outside, label) {
+    light = outside;
+    clock.textContent = label;
+    if (dialog.open) paint();
+  }
 
   function element(tag, className, text) {
     const item = document.createElement(tag);
@@ -71,25 +89,34 @@ window.connectRoom = function connectRoom(picture) {
 
   function show(next, focus = true) {
     view = next;
+    if (next !== 'reader' && !controls.contains(typeSize)) controls.append(typeSize);
+    const hash = next === 'reader' ? stories[book].hash : '#1998';
+    if (location.hash !== hash) history.replaceState(history.state, '', hash);
     const bar = element('div', 'terminal-bar');
     const content = element('div', 'terminal-content');
     desktop.dataset.view = next;
     desktop.replaceChildren(bar, content);
+    desktop.scrollTop = 0;
     if (next === 'home') {
-      bar.append(element('span', '', '>_'), element('span', '', copy.room));
+      const title = element('span', '', copy.room + ' · ');
+      title.append(clock);
+      bar.append(element('span', '', '>_'), title);
       const menu = element('div', 'shortcuts');
       menu.append(shortcut(0, 'library', copy.shelf), shortcut(1, 'reader', copy.reader));
-      content.append(element('p', 'tea', copy.welcome), menu);
+      const greeting = element('div', 'tea', copy.welcome);
+      greeting.append(element('p', 'prompt', copy.start));
+      content.append(greeting, menu);
     } else {
-      const shelf = next === 'library';
-      const project = projects[shelf ? 0 : 1].querySelector('a');
+      const project = projects[next === 'library' ? 0 : 1].querySelector('a');
       const link = element('a', 'project-site', project.textContent + ' ↗');
       link.href = project.href;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
       link.title = copy.project;
-      bar.append(button('← ' + copy.back, goBack), link);
-      if (shelf) {
+      bar.append(button('← ' + copy.back, goBack));
+      if (next === 'reader' && ink()) bar.append(typeSize);
+      bar.append(link);
+      if (next === 'library') {
         content.append(element('p', 'shelf-intro', copy.libraryIntro));
         copy.books.forEach(({ title }, i) => {
           const file = button('', () => {
@@ -133,7 +160,31 @@ window.connectRoom = function connectRoom(picture) {
     const turn = element('div', 'turn');
     const flip = button(page ? '← ' + copy.prev : copy.next + ' →', flipPage);
     turn.append(button('☰ ' + copy.shelf, () => show('library')), element('span', '', (page + 1) + '/2'), flip);
-    content.append(element('p', 'ink-intro', copy.inkIntro), paper, turn);
+    if (!page) content.append(element('p', 'ink-intro', copy.inkIntro));
+    content.append(paper);
+    if (page) content.append(shareLink(stories[book].hash));
+    desktop.append(turn);
+  }
+
+  function shareLink(hash) {
+    const url = new URL(hash, document.querySelector('link[rel=canonical]').href).href;
+    const share = button(copy.copyStory, async () => {
+      try {
+        await navigator.clipboard.writeText(url);
+        share.textContent = '✓ ' + copy.copied;
+      } catch {
+        // Browsers can deny clipboard access. Leave the address selectable.
+        const field = element('input', 'story-url');
+        field.value = url;
+        field.readOnly = true;
+        field.setAttribute('aria-label', copy.copyStory);
+        field.addEventListener('click', () => field.select());
+        share.replaceWith(field);
+        field.focus();
+        field.select();
+      }
+    }, 'share-story');
+    return share;
   }
 
   function flipPage() {
@@ -173,7 +224,7 @@ window.connectRoom = function connectRoom(picture) {
     place(approach, cx - 77 * px, cy - 74.5 * py, px * small.width, py * small.height);
     approach.style.transformOrigin = (77 * px) + 'px ' + (74.5 * py) + 'px';
     stage.style.transformOrigin = cx + 'px ' + cy + 'px';
-    interior.paint(seconds, motion(), lampOn);
+    paint();
   }
 
   function smooth(value) {
@@ -183,6 +234,11 @@ window.connectRoom = function connectRoom(picture) {
 
   function camera(value) {
     pose = value;
+    if (viaStory) {
+      dialog.style.opacity = smooth(value);
+      stage.style.transform = 'scale(' + (.94 + .06 * smooth(value)) + ')';
+      return;
+    }
     const { dx, dy, sx, sy } = destination;
     const distance = 1 - smooth(value);
     const move = 'translate(' + distance * dx + 'px,' + distance * dy + 'px) ' +
@@ -203,15 +259,15 @@ window.connectRoom = function connectRoom(picture) {
     approach.style.opacity = 1 - smooth((value - .55) / .23);
     desktop.style.opacity = smooth((value - .65) / .31);
     leave.style.opacity = smooth((value - .73) / .27);
-    dialog.style.backgroundColor = 'rgba(19,11,17,' + smooth(value / .44) + ')';
+    dialog.style.backgroundColor = 'rgba(' + (ink() ? '240,236,223,' : '19,11,17,') + smooth(value / .44) + ')';
   }
 
   function travel(inward) {
     cancelAnimationFrame(zoom);
     const start = performance.now(), origin = pose;
     const target = inward ? 1 : 0;
-    const duration = motion() ? (inward ? 1550 : 1100) * Math.abs(target - origin) : 0;
-    approach.hidden = false;
+    const duration = allowTransitions() ? (viaStory ? 340 : inward ? 1550 : 1100) * Math.abs(target - origin) : 0;
+    approach.hidden = viaStory;
     stage.inert = true;
     function animate(now) {
       const p = duration ? Math.min(1, Math.max(0, (now - start) / duration)) : 1;
@@ -223,26 +279,41 @@ window.connectRoom = function connectRoom(picture) {
         stage.inert = false;
       } else {
         clearInterval(timer);
+        if (!controls.contains(typeSize)) controls.append(typeSize);
         dialog.close();
-        picture.focus({ preventScroll: true });
+        trigger.focus({ preventScroll: true });
       }
     }
     animate(start);
   }
 
-  function open() {
-    if (dialog.open) return travel(true);
+  function open(index, source) {
+    trigger = source || picture;
+    viaStory = index >= 0;
+    if (viaStory) {
+      book = index;
+      page = 0;
+      fromShelf = true;
+    }
+    clearInterval(timer);
     document.documentElement.classList.remove('starting', 'restarting');
     approach.getContext('2d').drawImage(small, 0, 0);
-    dialog.showModal();
-    show('home', false);
+    dialog.style.opacity = '';
+    if (!dialog.open) dialog.showModal();
+    show(viaStory ? 'reader' : 'home', false);
     measure();
+    if (viaStory) {
+      dialog.style.backgroundColor = 'transparent';
+      stage.style.opacity = desktop.style.opacity = leave.style.opacity = 1;
+      stage.style.maskImage = '';
+      pose = 0;
+    }
     travel(true);
     if (motion()) {
       timer = setInterval(() => {
         if (document.hidden || !motion()) return;
         seconds += .125;
-        interior.paint(seconds, true, lampOn);
+        paint();
       }, 125);
     }
   }
@@ -254,10 +325,16 @@ window.connectRoom = function connectRoom(picture) {
       travel(false);
     }
   }
-  function visit() {
-    history.pushState({ almatyRoom: true }, '', '#1998');
-    open();
+  function visit(event) {
+    const source = event.currentTarget;
+    const index = stories.indexOf(source);
+    if (index >= 0 && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return;
+    event.preventDefault();
+    history.pushState({ almatyRoom: true }, '', source.hash || '#1998');
+    open(index, source);
   }
+  stories.forEach(link => link.addEventListener('click', visit));
+  shelf.hidden = false;
   picture.addEventListener('click', visit);
   const door = document.querySelector('.enter-room');
   door.addEventListener('click', visit);
@@ -268,14 +345,18 @@ window.connectRoom = function connectRoom(picture) {
     exit();
   });
   dialog.addEventListener('keydown', event => {
-    if (view === 'reader' && event.key === (page ? 'ArrowLeft' : 'ArrowRight')) flipPage();
+    if (view === 'reader' && event.target.tagName !== 'INPUT' &&
+        event.key === (page ? 'ArrowLeft' : 'ArrowRight')) flipPage();
   });
   window.addEventListener('resize', () => {
     if (dialog.open) measure();
   });
-  window.addEventListener('popstate', () => {
-    if (location.hash === '#1998') open();
+  function route() {
+    const index = stories.findIndex(link => link.hash === location.hash);
+    if (index >= 0 || location.hash === '#1998') open(index);
     else if (dialog.open) travel(false);
-  });
-  if (location.hash === '#1998') open();
+  }
+  window.addEventListener('popstate', route);
+  route();
+  return syncRoom;
 };

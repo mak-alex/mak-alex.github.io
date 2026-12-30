@@ -1,9 +1,10 @@
 {
   "en": {
-    "enter": "Enter the room",
+    "enter": "Click the monitor to step into 1998",
     "exit": "Back to the page",
-    "room": "An evening in Almaty, 1998",
+    "room": "Almaty, 1998",
     "welcome": "Come in. The tea’s still hot.",
+    "start": "What shall we open?",
     "cat": "Pet the cat",
     "shelf": "Home library",
     "reader": "Pocket e-reader",
@@ -11,8 +12,8 @@
     "next": "Next",
     "prev": "Previous",
     "project": "Project website",
-    "libraryIntro": "Foliowake turns your folders of books into a library. Pick a book from the shelf.",
-    "inkIntro": "With FolioInk on a BOOX Picco, you can read a footnote without losing your place.",
+    "libraryIntro": "Here’s my shelf in Foliowake. Which story shall we start with?",
+    "inkIntro": "Tap the underlined word to open a footnote, just like on a Picco.",
     "light": "Desk lamp",
     "note": "Footnote",
     "books": [
@@ -37,10 +38,11 @@
     ]
   },
   "ru": {
-    "enter": "Войти в комнату",
+    "enter": "Нажми на монитор, чтобы войти в комнату 1998 года",
     "exit": "Вернуться на страницу",
-    "room": "Вечер в Алматы, 1998",
+    "room": "Алматы, 1998",
     "welcome": "Заходи. Чай ещё горячий.",
+    "start": "Что откроем?",
     "cat": "Погладить кота",
     "shelf": "Домашняя библиотека",
     "reader": "Карманная читалка",
@@ -48,8 +50,8 @@
     "next": "Дальше",
     "prev": "К началу",
     "project": "Сайт проекта",
-    "libraryIntro": "В Foliowake твои папки с книгами становятся библиотекой. Выбирай книгу с полки.",
-    "inkIntro": "В FolioInk на BOOX Picco можно прочитать сноску прямо там, где ты её встретил.",
+    "libraryIntro": "Вот моя полка в Foliowake. С какого рассказа начнём?",
+    "inkIntro": "Нажми на подчёркнутое слово. Сноска откроется здесь же, как на Picco.",
     "light": "Настольная лампа",
     "note": "Сноска",
     "books": [
@@ -74,10 +76,11 @@
     ]
   },
   "kk": {
-    "enter": "Бөлмеге кіру",
+    "enter": "1998 жылғы бөлмеге кіру үшін мониторды бас",
     "exit": "Бетке оралу",
-    "room": "Алматыдағы кеш, 1998 жыл",
+    "room": "Алматы, 1998 жыл",
     "welcome": "Кіре ғой. Шай әлі ыстық.",
+    "start": "Нені ашайық?",
     "cat": "Мысықты сипау",
     "shelf": "Үй кітапханасы",
     "reader": "Қалталық ридер",
@@ -85,8 +88,8 @@
     "next": "Келесі",
     "prev": "Алдыңғы",
     "project": "Жоба сайты",
-    "libraryIntro": "Foliowake кітаптарың сақталған қалталарды кітапханаға айналдырады. Сөреден кітап таңда.",
-    "inkIntro": "BOOX Picco-дағы FolioInk арқылы түсіндірмені сол беттен шықпай оқи аласың.",
+    "libraryIntro": "Мынау менің Foliowake-тегі сөрем. Қай әңгімеден бастаймыз?",
+    "inkIntro": "Асты сызылған сөзді бас. Түсіндірме Picco-дағыдай осы бетте ашылады.",
     "light": "Үстел шамы",
     "note": "Түсіндірме",
     "books": [

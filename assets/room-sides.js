@@ -1,5 +1,7 @@
 // Two wings of the room, anchored to the sides of the computer.
-window.paintRoomSides = function paintRoomSides(ctx, w, h, center, half, deskY, time, motion, lit) {
+window.paintRoomSides = function paintRoomSides(ctx, w, h, center, half, deskY, time, motion, lit, light) {
+  // The same clock and colours as the little illustration on the home page.
+  const { palette, night, day, dawn, dusk, lamps, sunX, sunY } = light ?? window.almatyLight(new Date());
   const left = Math.round(center - half);
   const right = Math.round(center + half);
   const t = motion ? time : 0;
@@ -40,7 +42,7 @@ window.paintRoomSides = function paintRoomSides(ctx, w, h, center, half, deskY, 
       for (let i = 0; i < cuts.length; i += 2) rect(cuts[i], y, cuts[i+1] - cuts[i], 1, color);
     }
   }
-  function light(x, y, radius, color) {
+  function glow(x, y, radius, color) {
     const g = ctx.createRadialGradient(x, y, 0, x, y, radius);
     g.addColorStop(0, color);
     g.addColorStop(1, color.slice(0, 7) + '00');
@@ -129,8 +131,8 @@ window.paintRoomSides = function paintRoomSides(ctx, w, h, center, half, deskY, 
     for (let i = -63; i < -39; i += 3) dot(19, i, cream);
     oval(19, -38, 2, 3, gold);
     if (lit) {
-      light(0, -72, 97, '#ff761d79');
-      light(0, -64, 55, '#ffb1327a');
+      glow(0, -72, 97, '#ff761d79');
+      glow(0, -64, 55, '#ffb1327a');
     }
     oval(0, -119, 3, 4, '#bd6730');
     rect(-1, -122, 2, 2, gold);
@@ -148,7 +150,7 @@ window.paintRoomSides = function paintRoomSides(ctx, w, h, center, half, deskY, 
         rect(fold + 1, y - 114, 2, 1, '#fffbc748');
       }
     }
-    if (lit) light(-3, -81, 36, '#fff58c86');
+    if (lit) glow(-3, -81, 36, '#fff58c86');
     rect(-22, -115, 45, 2, '#f19035');
     rect(-19, -115, 38, 1, '#ffcf63');
     oval(0, -65, 42, 6, '#ad4a1f');
@@ -162,7 +164,7 @@ window.paintRoomSides = function paintRoomSides(ctx, w, h, center, half, deskY, 
       rect(i, y, 1, 4, '#d16521');
       rect(i + 1, y, 1, 3, gold);
     }
-    if (lit) light(0, -61, 39, '#ffaf3154');
+    if (lit) glow(0, -61, 39, '#ffaf3154');
     for (let i = 0; lit && i < 14; i++) {
       const fx = Math.sin(t * .47 + i * 9) * 6 + (i * 19) % 77 - 38;
       const fy = (i * 13 + t * (1 + i % 3)) % 57;
@@ -233,43 +235,66 @@ window.paintRoomSides = function paintRoomSides(ctx, w, h, center, half, deskY, 
 
   // The sill is at y = 0 in window coordinates.
   function view(span, top) {
-    const sky = vertical(top, -top - 52, '#161c40', '#343264', '#7e4779', '#d9626e', '#ff9b64', '#ffcf84');
+    const sky = vertical(top, -top - 53, palette.zenith, palette.middle, palette.horizon, palette.low);
+    const moonY = round(top + (-top - 81) * .49);
     rect(-13, top, span + 25, -top, sky);
     for (let j = 0; j < 125; j++) {
       const x = rand() * span, y = top + rand() * (-top - 72);
       const strength = .53 + .36 * Math.sin(t * (1.1 + rand()) + j);
-      if ((x - 33) ** 2 + (y + 116) ** 2 < 105) continue;
-      ctx.globalAlpha = strength;
+      if ((x - 33) ** 2 + (y - moonY) ** 2 < 105) continue;
+      ctx.globalAlpha = night * strength;
       dot(x, y, j % 3 === 0 ? '#ffdbab' : '#b4c8ff');
       if (j % 17 === 0) {
         rect(x - 1, y, 3, 1, '#fff1d6');
         rect(x, y - 2, 1, 5, '#ffe4b5');
       }
     }
-    ctx.globalAlpha = 1;
-    light(33, -116, 26, '#ffbf7560');
+    ctx.globalAlpha = night;
+    glow(33, moonY, 33, '#90b8ff66');
+    glow(33, moonY, 22, '#ffbf7558');
     for (let y = -10; y <= 10; y++) {
       for (let x = -10; x <= 10; x++) {
         if (x*x + y*y < 105 && (x - 4) ** 2 + (y + 4) ** 2 > 90) {
-          dot(33 + x, -116 + y, y < 5 ? '#ffefb4' : '#ffc474');
+          dot(33 + x, moonY + y, y < 5 ? '#ffefb4' : '#ffc474');
         }
       }
     }
-    // Layers of long, sunset-lit clouds.
+    // Map the shared solar arc into the first pane, below the folds of the drapes.
+    if (night < 1) {
+      const edge = Math.max(39, Math.min(98, span - 23, w - right - 11));
+      const sx = round(24 + (sunX - 70) / 67 * (edge - 24));
+      const sy = round(moonY + (sunY - 6) / 17 * (-84 - moonY));
+      const radius = round(11 - day * 3);
+      ctx.globalAlpha = 1 - night;
+      glow(sx, sy, 50, '#ffd796af');
+      glow(sx, sy, 24, '#fff7a9ee');
+      oval(sx, sy, radius, radius, '#fffbd0');
+      for (let i = round(radius * .25); i <= radius; i++) {
+        const dx = round(Math.sqrt(radius * radius - i * i));
+        rect(sx - dx, sy + i, dx * 2 + 1, 1, '#ffe793');
+      }
+    }
+    // Flat bands in twilight, piled-up white clouds in the afternoon.
+    ctx.globalAlpha = .82 - night * .5;
     for (let j = 0; j < 16; j++) {
       const x = (rand() * (span+54) + t * (j%3 + 1) * .42) % (span+54) - 42;
-      const y = round(-57 - rand() * 45);
+      const y = round(-58 - rand() * (-top - 82));
       const len = round(10 + rand() * 27);
-      const base = y < -84 ? '#e08a9866' : '#ffb47c97';
-      rect(x, y, len, 1, base);
-      rect(x + 6, y - 2, len * .65, 2, '#8039635c');
-      rect(x + 10, y - 3, len * .24, 1, '#80396364');
-      rect(x + 2, y + 2, len * .31, 1, base);
+      const height = round((3 + j % 4) * day);
+      rect(x, y, len, 1, palette.cloudBase);
+      rect(x + 6, y - 2 - height, len * .65, height + 2, palette.cloud);
+      rect(x + 10, y - 3 - height, len * .24, 1, palette.cloud);
+      rect(x + 2, y + 2, len * .31, 1, palette.cloud);
+      if (height) {
+        rect(x + 2, y - 2, len * .84, 2, palette.cloud);
+        rect(x + 9, y - 3 - height, len * .24, 2, palette.cloud);
+      }
     }
+    ctx.globalAlpha = 1;
     const shooting = (t + 17) % 23;
-    if (motion && shooting < 1.5) {
+    if (motion && night && shooting < 1.5) {
       for (let i = 0; i < 14; i++) {
-        ctx.globalAlpha = (1 - i / 14) * Math.sin(shooting * Math.PI / 1.5);
+        ctx.globalAlpha = night * (1 - i / 14) * Math.sin(shooting * Math.PI / 1.5);
         dot(87 - shooting * 34 + i, -135 + shooting * 17 - i * .5, cream);
       }
       ctx.globalAlpha = 1;
@@ -277,59 +302,65 @@ window.paintRoomSides = function paintRoomSides(ctx, w, h, center, half, deskY, 
     // Layers of mountain foothills, with snow catching the last sunlight.
     for (let x = -14; x < span + 15; x++) {
       const y = round(-62 + 5 * Math.sin(x * .21) + 4 * Math.cos(x * .11) + rand()*2);
-      rect(x,y,1,-y,'#a35167');
+      rect(x,y,1,-y,palette.far);
     }
     for (let x = 0; x < span + 36; x += 115) {
       ctx.save();
       ctx.translate(x, 0);
-      poly('#624066',-24,-43, 4,-66, 12,-61, 29,-78, 35,-71, 38,-73, 61,-58, 91,-68, 98,-65, 119,-79, 140,-57, 140,0, -24,0);
-      poly('#ed8371',11,-58, 29,-78, 28,-73, 24,-70, 22,-64, 20,-67, 17,-62, 14,-60);
-      poly('#f7976d',92,-62, 119,-79, 113,-72, 111,-73, 103,-65, 103,-68, 100,-66);
-      poly('#483462',-31,-42, 1,-56, 11,-54, 17,-60, 22,-58, 31,-66, 34,-64, 49,-83, 55,-74, 58,-75, 69,-61, 74,-62, 83,-52, 90,-56, 110,-40, 121,0, -30,0);
-      poly('#96516f',4,-49, 17,-60, 20,-57, 25,-59, 32,-65, 36,-67, 49,-83, 44,-63, 38,-56, 33,-52, 36,-61, 31,-58, 25,-53, 25,-56);
-      poly('#fa986f',22,-57, 31,-66, 34,-64, 49,-83, 45,-72, 41,-69, 40,-65, 36,-62, 35,-64, 30,-61, 31,-63);
-      poly('#ffce8b',34,-64, 49,-83, 46,-76, 43,-74, 42,-72, 39,-69, 39,-68);
-      poly('#91617e',49,-82, 55,-74, 58,-75, 64,-67, 60,-69, 61,-64, 54,-71, 56,-65, 51,-70, 47,-69);
-      poly('#c2797b',49,-82, 51,-76, 49,-75, 49,-71, 46,-67);
-      poly('#72557b',48,-63, 57,-54, 53,-56, 50,-58, 42,-49);
-      poly('#343155',-8,-54, 9,-43, 29,-51, 32,-49, 41,-57, 39,-51, 59,-58, 78,-47, 98,-52, 128,-65, 132,0, -8,0);
-      poly('#8e586e',17,-45, 29,-51, 32,-49, 41,-57, 33,-48, 29,-49, 25,-46);
+      poly(palette.ridge,-24,-43, 4,-66, 12,-61, 29,-78, 35,-71, 38,-73, 61,-58, 91,-68, 98,-65, 119,-79, 140,-57, 140,0, -24,0);
+      poly(palette.snow,11,-58, 29,-78, 28,-73, 24,-70, 22,-64, 20,-67, 17,-62, 14,-60);
+      poly(palette.snowcap,92,-62, 119,-79, 113,-72, 111,-73, 103,-65, 103,-68, 100,-66);
+      poly(palette.rock,-31,-42, 1,-56, 11,-54, 17,-60, 22,-58, 31,-66, 34,-64, 49,-83, 55,-74, 58,-75, 69,-61, 74,-62, 83,-52, 90,-56, 110,-40, 121,0, -30,0);
+      poly(palette.shadow,4,-49, 17,-60, 20,-57, 25,-59, 32,-65, 36,-67, 49,-83, 44,-63, 38,-56, 33,-52, 36,-61, 31,-58, 25,-53, 25,-56);
+      poly(palette.snow,22,-57, 31,-66, 34,-64, 49,-83, 45,-72, 41,-69, 40,-65, 36,-62, 35,-64, 30,-61, 31,-63);
+      poly(palette.snowcap,34,-64, 49,-83, 46,-76, 43,-74, 42,-72, 39,-69, 39,-68);
+      poly(palette.crag,49,-82, 55,-74, 58,-75, 64,-67, 60,-69, 61,-64, 54,-71, 56,-65, 51,-70, 47,-69);
+      poly(palette.shadow,49,-82, 51,-76, 49,-75, 49,-71, 46,-67);
+      poly(palette.crag,48,-63, 57,-54, 53,-56, 50,-58, 42,-49);
+      poly(palette.slope,-8,-54, 9,-43, 29,-51, 32,-49, 41,-57, 39,-51, 59,-58, 78,-47, 98,-52, 128,-65, 132,0, -8,0);
+      poly(palette.shadow,17,-45, 29,-51, 32,-49, 41,-57, 33,-48, 29,-49, 25,-46);
       ctx.restore();
     }
     // Kok Tobe, seen across the rooftops.
-    poly('#242342',-14,-33, 10,-41, 21,-39, 34,-42, 47,-39, 63,-48, 76,-51, 84,-50, 118,-39, 134,-42, span + 22,-42, span + 22,0, -14,0);
+    poly(palette.hill,-14,-33, 10,-41, 21,-39, 34,-42, 47,-39, 63,-48, 76,-51, 84,-50, 118,-39, 134,-42, span + 22,-42, span + 22,0, -14,0);
     rect(75,-101,1,54,ink);
-    rect(74,-89,3,39,'#241b32');
-    rect(73,-81,5,12,'#32203a');
-    rect(72,-76,7,5,'#2a1e32');
+    rect(74,-89,3,39,palette.pine);
+    rect(73,-81,5,12,palette.street);
+    rect(72,-76,7,5,palette.roofs);
     for (const y of [-80,-76,-72,-69]) {
       rect(71,y,9,1,ink);
-      rect(72,y+1,5,1,'#d57662');
+      rect(72,y+1,5,1,palette.glass);
     }
     rect(75,-95,1,3,'#efa076');
     rect(74,-87,1,4,'#b75854');
-    poly('#211831',70,-47,75,-66,81,-47);
-    line(72,-53,74,-64,'#a45961');
-    ctx.globalAlpha = .65 + .35 * Math.cos(t * 2.5);
-    light(75,-101,5,'#ff4f49bb');
+    poly(palette.pine,70,-47,75,-66,81,-47);
+    line(72,-53,74,-64,palette.glass);
+    ctx.globalAlpha = lamps * (.65 + .35 * Math.cos(t * 2.5));
+    glow(75,-101,5,'#ff4f49bb');
     dot(75,-101,'#ffb274');
     ctx.globalAlpha = 1;
     for (let i=0; i<span*2; i++) {
       const x = rand()*span, y = -38 + rand()*16;
-      ctx.globalAlpha = .67 + .31*Math.sin(t * 1.21 + i*11);
-      dot(x, y, i%3 ? '#ffa363' : '#ffdc94');
+      ctx.globalAlpha = .3 + lamps * (.4 + .3 * Math.sin(t * 1.21 + i * 11));
+      dot(x, y, i%3 ? palette.glass : '#ffdc94');
     }
     ctx.globalAlpha = 1;
+    const city = [palette.houses, palette.roofs, palette.street];
     for (let level=0; level<3; level++) {
       for (let x=-14; x < span + 12; ) {
         const width = round(5+rand()*10);
         const y = round(-34 + level*9 + rand()*9);
-        rect(x,y,width,-y, ['#392643','#29203a','#1a192e'][level]);
-        rect(x,y,width,1,'#824359');
+        rect(x,y,width,-y, city[level]);
+        rect(x,y,width,1,palette.houses);
         if (rand() > .55) rect(x+2, y-4, 1, 4, shade);
         for (let u=2; u < width-1; u+=3) {
           for (let v=y+2; v<y+11; v+=3) {
-            if (rand() > .62) rect(x+u,v,1+Math.floor(level/2),1,rand() > .33 ? '#fa944e' : '#ffc988');
+            if (rand() <= .62) continue;
+            const width = 1 + Math.floor(level / 2);
+            rect(x + u, v, width, 1, palette.glass + 'aa');
+            ctx.globalAlpha = lamps;
+            rect(x + u, v, width, 1, rand() > .33 ? '#fa944e' : '#ffc988');
+            ctx.globalAlpha = 1;
           }
         }
         x += width + 1;
@@ -427,6 +458,11 @@ window.paintRoomSides = function paintRoomSides(ctx, w, h, center, half, deskY, 
     curtain(span,top,-1);
     curtain(span,top,1);
     plant(Math.max(29,span-32));
+    // Window light reaches the edge of the desk even when the lamp is off.
+    ctx.globalAlpha = .20 * day + .19 * dawn + .24 * dusk + .12 * night;
+    glow(span * .45, 10, 89, palette.horizon);
+    ctx.globalAlpha = .11 * day + .08 * (dawn + dusk);
+    poly(palette.low, 14,25, span-15,25, span-56,76, -31,76);
     ctx.restore();
   }
 
@@ -436,7 +472,7 @@ window.paintRoomSides = function paintRoomSides(ctx, w, h, center, half, deskY, 
     ctx.translate(left,deskY);
     shelves();
     const lampX = -Math.max(35, Math.min(67, round(left * .5)));
-    if (lit) light(lampX, 8, 70, '#ff9a383b');
+    if (lit) glow(lampX, 8, 70, '#ff9a383b');
     lamp(lampX);
     cat();
   }

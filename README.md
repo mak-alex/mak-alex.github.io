@@ -10,15 +10,19 @@ I’m an engineer from Almaty. A ZX Spectrum got me into programming. These days
 - [Foliowake](https://mak-alex.github.io/foliowake/) turns your folders and archives into a home library that can read aloud.
 - [FolioInk](https://mak-alex.github.io/folioink/) is firmware for the BOOX Picco and Xteink X4. There’s even a game based on Gogol’s *Viy*.
 
-What was the last book that kept you up till 3 a.m.? [Tell me about it.](mailto:alex-m.a.k@yandex.kz)
+## Our bookshelf
+
+I’ll go first. There are three short stories on the shelf, just enough for a cup of tea. Try [Two Teacups](https://mak-alex.github.io/en/#1998/cups). If it reminds you of someone, you can copy the link on the second page and send it their way.
+
+What book would you put in my hands? [Drop me a line.](mailto:alex-m.a.k@yandex.kz) Just the title will do.
 
 ## A little about the screen
 
-The light outside the window follows the sun over Almaty. Pick dawn, day, sunset or night yourself, then choose **Now** to catch up with the city.
+Click the monitor and the room fills your screen. It’s 1998, and the tea’s still hot. Try the Foliowake and FolioInk demos, give the cat a scratch or flick the lamp switch. Press **Esc** to return.
 
-Click the monitor and the room will slowly fill your screen. It’s 1998, and the tea’s still hot. Explore a little demo of Foliowake and FolioInk at the desk. There are three short fictional stories on the shelf. Press **Esc** to return.
+The windows on the home page and in the room share the same sky. Pick dawn, day, sunset or night, or choose **Now** to follow the sun over Almaty.
 
-The power button replays the CRT warm-up. You can pause the animations, switch to E-Ink or open a footnote without leaving the page.
+The power button replays the CRT warm-up. You can pause the animations or switch to E-Ink for a quiet, paper-like view of the whole room. Use **A−** and **A+** on the home page or in a story. The browser remembers your text size.
 
 The [home page](https://mak-alex.github.io/) remembers the language you choose. Without JavaScript, you can still read the static pages and follow the links.
 

@@ -106,14 +106,31 @@ html:has(#room[open]) { overflow: hidden; }
   justify-content: space-evenly;
   gap: 1.8cqh;
 }
+.desktop[data-view=reader] .terminal-content {
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: inherit;
+  justify-content: safe center;
+  gap: 3cqh;
+  margin-inline: -1.5cqw;
+  padding: 4px 1.5cqw;
+  overscroll-behavior: contain;
+}
+.desktop .type-size button { width: clamp(32px, 10cqw, 44px); height: auto; padding: 0; }
+.desktop .type-size button:disabled { color: var(--rule); background: none; }
+.desktop .type-size #smaller { font: bold max(15px, 1em)/1.5 var(--body); }
+.desktop .type-size #larger { font: bold max(18px, 1.25em)/1.5 var(--body); }
 .tea { text-align: center; font-size: 1.12em; font-weight: bold; color: #ffdb93; text-wrap: balance; }
+.prompt { color: #f6bd79; margin-top: .38em; font-size: .79em; font-weight: normal; }
 .shortcuts { display: grid; grid-template-columns: 1fr 1fr; gap: 4cqw; }
 .shortcut {
   display: flex;
   flex-direction: column;
   align-items: center;
   padding: 3cqh 1cqw;
-  border: 1px dashed transparent;
+  border: 1px dashed #ffbc666b;
+  background: #ffb45108;
 }
 .shortcut:hover, .shortcut:focus-visible, .desktop button.file:hover {
   border-color: #ffbd67ac;
@@ -150,10 +167,69 @@ html:has(#room[open]) { overflow: hidden; }
 }
 .paper .footnote:is(:hover,:focus-visible) { background: #4a281b; color: #fff2cb; text-shadow: none; outline-color: #4a281b; }
 .margin-note { margin-top: 1.5cqh; padding-top: 1cqh; border-top: 1px solid #925b38; font-size: .87em; }
-@container tube (max-height: 320px) {
+.desktop .share-story, .story-url {
+  align-self: center;
+  border: 1px dashed currentColor;
+  border-radius: 2px;
+  font: .9em/1.4 var(--mono);
+  color: var(--amber);
+  padding: .42em .85em;
+}
+.story-url { width: 100%; background: var(--bg); }
+.turn button:first-child { text-align: left; }
+.turn button:last-child { text-align: right; white-space: nowrap; }
+.turn span { flex: none; }
+
+/* Keep the ink display still between gestures, including inside the room. */
+[data-mode=ink] #room {
+  color-scheme: light;
+  --bg: #f0ecdf;
+  --text: #26241d;
+  --amber: #1e1d17;
+  color: var(--text);
+}
+[data-mode=ink] #tube {
+  background: var(--bg);
+  box-shadow: inset 0 0 0 2px var(--text), inset 0 0 0 5px #b8b3a7;
+  text-shadow: none;
+}
+[data-mode=ink] #tube::before, [data-mode=ink] #tube::after { display: none; }
+[data-mode=ink] :is(.desktop, .terminal-bar, .turn, .prompt, .tea, .shortcut small, .cat-heart) {
+  color: var(--text);
+  text-shadow: none;
+  border-color: var(--rule);
+}
+[data-mode=ink] .desktop { scrollbar-color: var(--muted) var(--bg); }
+[data-mode=ink] :is(.tea, .ink-intro, .shelf-intro, .paper) { font-family: var(--body); }
+[data-mode=ink] .tea { font-size: 1.36em; }
+[data-mode=ink] :is(.ink-intro, .shelf-intro) { font-size: calc(1.05em + var(--step) * .5); line-height: 1.28; }
+[data-mode=ink] :is(.leave, .desktop .file, .shortcut, .paper) {
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--muted);
+  box-shadow: 2px 2px var(--text);
+}
+[data-mode=ink] .shortcut canvas { filter: none; }
+[data-mode=ink] .paper {
+  font-size: calc(1.1em + var(--step));
+  line-height: 1.36;
+  background: #faf7ee;
+}
+[data-mode=ink] .margin-note { border-color: var(--rule); }
+[data-mode=ink] :is(.desktop button, .desktop a, .leave):is(:hover, :focus-visible) {
+  color: var(--bg);
+  background: var(--text);
+  text-shadow: none;
+}
+[data-mode=ink] .shortcut:is(:hover, :focus-visible) small { color: inherit; }
+[data-mode=ink] .cat-heart { color: var(--bg); text-shadow: 2px 2px var(--text); }
+@container tube (max-height: 375px) {
   .desktop { padding: 4.5cqh 5cqw; gap: 2cqh; }
   .terminal-bar { padding-bottom: 1cqh; }
   .paper { padding: 2cqh 3cqw; }
+  .desktop[data-view=reader] { gap: 1cqh; padding-block: 3cqh; }
+  .desktop[data-view=reader] .terminal-content { gap: 2cqh; }
+  [data-mode=ink] .ink-intro { font-size: 1em; }
 }
 @container tube (max-width: 380px) and (min-height: 395px) {
   .desktop { font-size: 16px; }

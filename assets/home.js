@@ -4,6 +4,8 @@
   const modeButtons = document.querySelectorAll('button[data-mode]');
   const motion = document.querySelector('#motion');
   const power = document.querySelector('#power');
+  const smaller = document.querySelector('#smaller');
+  const larger = document.querySelector('#larger');
   const picture = document.querySelector('#scene');
   const picker = document.querySelector('.sky-picker');
   const welcome = document.querySelector('.welcome');
@@ -17,7 +19,7 @@
     greetings.set(option.dataset.sky, text);
   }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  let scene, light;
+  let scene, light, syncRoom;
   let preview = 'live';
 
   for (const link of document.querySelectorAll('nav a')) {
@@ -62,7 +64,22 @@
     if (!animate || ink) root.classList.remove('starting', 'restarting');
     document.querySelector('meta[name=theme-color]').content = ink ? '#f0ecdf' : '#181512';
     scene?.update({ ink, motion: animate, light });
+    syncRoom?.(light, roomTime());
   }
+
+  function updateTypeControls() {
+    smaller.disabled = root.dataset.size === '-1';
+    larger.disabled = root.dataset.size === '2';
+  }
+
+  function resizeText(step) {
+    root.dataset.size = Number(root.dataset.size) + step;
+    save('size', root.dataset.size);
+    updateTypeControls();
+  }
+  updateTypeControls();
+  smaller.addEventListener('click', () => resizeText(-1));
+  larger.addEventListener('click', () => resizeText(1));
 
   function startup(replay) {
     if (root.dataset.motion !== 'on') return;
@@ -100,6 +117,10 @@
   });
 
   const clock = document.querySelector('time');
+  // A preview represents a season-specific moment, not the current clock time.
+  function roomTime() {
+    return preview === 'live' ? clock.textContent : picker.querySelector('[aria-pressed=true]').title;
+  }
   const almaty = new Intl.DateTimeFormat(root.lang, {
     hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Asia/Almaty',
   });
@@ -153,6 +174,6 @@
     root.classList.add('illustrated');
     picture.hidden = false;
     document.querySelector('.fallback').hidden = true;
-    window.connectRoom(picture);
+    syncRoom = window.connectRoom(picture, light, roomTime());
   }
 })();
