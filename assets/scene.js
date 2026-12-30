@@ -9,11 +9,22 @@ window.createAlmatyScene = function createAlmatyScene(scene, booksCanvas, reader
   let timer = null;
   let time = 0;
   let destroyed = false;
+  let lightState;
+  let palette;
+  const landscapeMask = windowMask();
+  let houseLights = [];
 
+  // Keep the original desk coordinates and give the skyline extra headroom.
+  const headroom = 14;
   const background = document.createElement("canvas");
-  background.width = scene.width = 192;
-  background.height = scene.height = 131;
+  const landscape = document.createElement("canvas");
+  const desk = document.createElement("canvas");
+  for (const layer of [background, landscape, desk, scene]) {
+    layer.width = 192;
+    layer.height = 131 + headroom;
+  }
   const screen = scene.getContext("2d", { willReadFrequently: true });
+  screen.translate(0, headroom);
 
   // The seed keeps stars, lights and wood grain in place when the theme changes.
   let brush;
@@ -88,118 +99,152 @@ window.createAlmatyScene = function createAlmatyScene(scene, booksCanvas, reader
     [151, 25],
     [168, 9]
   ];
-  const windows = [
-    [118, 72],
-    [128, 71],
-    [135, 74],
-    [141, 71],
-    [163, 75],
-    [170, 80]
+  const wisps = [
+    [29, 17, 24], [63, 5, 22], [98, 26, 20], [118, 33, 14], [147, 18, 15],
+    [159, 36, 25], [136, 41, 22], [112, 47, 22], [26, 52, 32], [10, 57, 27]
   ];
 
   function sky() {
-    const dusk = brush.createLinearGradient(0, 1, 0, 87);
-    // Use a different sky on paper so the mountain silhouettes survive dithering.
-    const stops = ink
-      ? [
-          [0, "#fffdeb00"],
-          [0.25, "#fffde9"],
-          [0.55, "#d4d1bc"],
-          [1, "#969488"]
-        ]
-      : [
-          [0, "#19192300"],
-          [0.28, "#323048"],
-          [0.48, "#724252"],
-          [0.61, "#c76a4a"],
-          [0.76, "#fbaa60"],
-          [1, "#744052"]
-        ];
-    stops.forEach(([p, c]) => dusk.addColorStop(p, c));
-    box(0, 0, 192, 100, dusk);
-    if (!ink) aura(125, 25, 30, "#ffb76144");
-    for (let i = 0; i < 114; i++) {
+    const { night, day, sunX, sunY } = lightState;
+    const gradient = brush.createLinearGradient(0, -14, 0, 70);
+    gradient.addColorStop(0, palette.zenith);
+    gradient.addColorStop(.44, palette.middle);
+    gradient.addColorStop(.76, palette.horizon);
+    gradient.addColorStop(1, palette.low);
+    box(0, -14, 192, 111, gradient);
+
+    brush.globalAlpha = night;
+    aura(125, 12, 27, "#96c0f533");
+    for (let i = 0; i < 146; i++) {
       const x = 9 + noise() * 171,
-        y = 5 + noise() * 44;
+        y = -9 + noise() * 56;
       const bright = noise() < 0.22;
-      dot(x, y, ink ? (bright ? "#6d675a" : "#9f968755") : bright ? "#ffe1ad" : "#deb68a75");
+      if ((x - 125) ** 2 + (y - 11) ** 2 > 116) dot(x, y, bright ? "#ffe1ad" : "#cee5ff73");
     }
     for (const [x, y] of stars) {
-      box(x - 1, y, 3, 1, ink ? wood : "#ffc681");
-      box(x, y - 2, 1, 5, ink ? wood : "#fbd091");
-      dot(x, y, ink ? black : cream);
+      box(x - 1, y, 3, 1, "#ffc681");
+      box(x, y - 2, 1, 5, "#fbd091");
+      dot(x, y, cream);
     }
+    aura(125, 11, 26, "#ffb76150");
     for (let j = -10; j <= 10; j++) {
       for (let i = -10; i <= 10; i++) {
         if (i * i + j * j <= 99 && (i - 4) ** 2 + (j + 4) ** 2 > 83) {
-          dot(125 + i, 20 + j, ink ? plum : j > 6 ? "#ffbd63" : light);
+          dot(125 + i, 11 + j, j > 6 ? "#ffbd63" : light);
         }
       }
     }
-    for (const [x, y, w] of [
-      [29, 31, 24],
-      [63, 15, 22],
-      [98, 29, 20],
-      [118, 33, 14],
-      [147, 18, 15],
-      [159, 36, 25],
-      [136, 41, 22],
-      [112, 47, 22],
-      [26, 52, 32],
-      [10, 57, 27]
-    ]) {
-      const haze = ink ? "#93887956" : y > 40 ? "#ffb36e91" : "#d5856755";
-      box(x, y, w, 1, haze);
-      box(x + 5, y - 1, w * 0.6, 1, haze);
-      box(x + 7, y - 2, w * 0.29, 1, haze);
-      box(x - 4, y + 2, w * 0.26, 1, haze);
+    if (night < 1) {
+      brush.globalAlpha = 1 - night;
+      aura(sunX, sunY, 55, "#ffb147ad");
+      aura(sunX, sunY, 25, "#ffee89dc");
+      const radius = Math.round(11 - 4 * day);
+      for (let y = -radius; y <= radius; y++) {
+        const dx = Math.round(Math.sqrt(radius * radius - y * y));
+        box(sunX - dx, sunY + y, 2 * dx + 1, 1, y > radius * .42 ? "#ffe488" : "#fffbc7");
+      }
     }
+    brush.globalAlpha = 1;
+  }
 
+  function clouds() {
+    for (const [x, y, w] of wisps) {
+      const shift = (x + time * (y < 24 ? .64 : .34) + 40) % 244 - 40;
+      const h = Math.round((3 + (x % 4)) * lightState.day);
+      brush.globalAlpha = .82 - .58 * lightState.night;
+      box(shift, y, w, 1, palette.cloudBase);
+      box(shift + 4, y - 1 - h, w * .62, 1 + h, palette.cloud);
+      box(shift + 6, y - 2 - h, w * .3, 2 + h, palette.cloud);
+      box(shift - 4, y + 2, w * .26, 1, palette.cloud);
+      if (h) {
+        box(shift + 2, y - 2, w * .84, 2, palette.cloud);
+        box(shift + 8, y - 3 - h, w * .15, 2, palette.cloud);
+      }
+    }
+    brush.globalAlpha = 1;
+  }
+
+  function flight() {
+    const { night } = lightState;
+    if (night > 0) {
+      for (const [x, y] of stars) {
+        const twinkle = Math.sin(time * 1.9 + x);
+        if (twinkle > 0.5) {
+          brush.globalAlpha = (twinkle - .5) * night;
+          box(x - 2, y, 5, 1, light);
+          box(x, y - 3, 1, 7, light);
+        }
+      }
+      // A brief streak, with long quiet intervals between appearances.
+      const progress = (time + 18) % 27;
+      if (motion && progress < 1.4) {
+        const x = 99 - progress * 41, y = 1 + progress * 16;
+        for (let i = 0; i < 16; i++) {
+          brush.globalAlpha = night * (1 - i / 16) * Math.sin(progress / 1.4 * Math.PI);
+          dot(x + i, y - i * .4, "#fff8d5");
+        }
+      }
+    }
+    brush.globalAlpha = 1 - night;
+    for (const [dx, dy] of [[0, 0], [-9, -4], [-17, 1]]) {
+      const x = (time * 3.6 + 154 + dx) % 232 - 13;
+      const y = 13 + dy + Math.round(Math.sin(time * .65 + dy) * 2);
+      const wing = Math.round(Math.sin(time * 5 + dx));
+      dot(x, y, palette.hill);
+      for (const s of [-1, 1]) {
+        dot(x + s, y - 1, palette.hill);
+        dot(x + 2 * s, y - 1 - wing, palette.hill);
+      }
+    }
+    brush.globalAlpha = 1;
+  }
+
+  function mountains() {
     // Snow and shadow alternate across the mountain ridges.
-    poly(ink ? "#958b84" : "#694257",
+    poly(palette.far,
       0, 63, 27, 45, 42, 54, 64, 31, 82, 44, 98, 30, 124, 55, 135, 47,
       144, 52, 170, 41, 191, 57, 192, 96, 0, 95
     );
-    poly("#cb7860", 80, 45, 98, 30, 94, 37, 96, 37, 90, 42, 90, 39, 87, 42, 85, 41);
-    poly(ink ? "#736969" : "#4c3c53",
+    poly(palette.crag, 80, 45, 98, 30, 94, 37, 96, 37, 90, 42, 90, 39, 87, 42, 85, 41);
+    poly(palette.ridge,
       0, 63, 15, 52, 23, 55, 37, 40, 60, 65, 66, 63, 88, 43, 97, 47,
       107, 37, 114, 44, 118, 43, 124, 50, 128, 49, 138, 60, 153, 43, 163, 51,
       173, 47, 192, 67, 192, 100, 0, 99
     );
-    poly("#f3996e",
+    poly(palette.snow,
       81, 53, 88, 43, 92, 45, 97, 47, 107, 37, 114, 44, 117, 44, 113, 47,
       110, 44, 109, 47, 106, 42, 104, 47, 100, 52, 100, 48, 96, 50, 94, 49,
       92, 53, 93, 48
     );
-    poly("#ffce89", 96, 47, 107, 37, 105, 42, 104, 41, 101, 46, 101, 44);
-    poly("#9c5861", 109, 47, 117, 43, 125, 51, 126, 53, 118, 47, 116, 50, 114, 48, 109, 56);
-    poly("#332f46",
+    poly(palette.snowcap, 96, 47, 107, 37, 105, 42, 104, 41, 101, 46, 101, 44);
+    poly(palette.crag, 109, 47, 117, 43, 125, 51, 126, 53, 118, 47, 116, 50, 114, 48, 109, 56);
+    poly(palette.rock,
       93, 76, 116, 52, 120, 53, 128, 43, 133, 47, 146, 32, 150, 38, 152, 37,
       158, 45, 161, 46, 169, 57, 176, 54, 192, 69, 192, 100, 93, 99
     );
-    poly("#a86667",
+    poly(palette.shadow,
       99, 73, 116, 52, 120, 53, 128, 43, 132, 47, 145, 33, 139, 47, 131, 54,
       132, 50, 127, 54, 123, 52, 119, 59, 117, 56, 110, 68
     );
-    poly("#f8a16d",
+    poly(palette.snow,
       112, 57, 116, 51, 120, 53, 128, 43, 132, 47, 146, 32, 145, 39, 142, 41,
       139, 48, 136, 50, 138, 45, 134, 47, 130, 50, 128, 46, 126, 51, 125, 50,
       121, 55, 118, 54
     );
-    poly("#ffda91", 133, 46, 146, 32, 144, 38, 142, 38, 142, 40, 139, 41, 139, 43, 137, 43);
-    poly("#715268",
+    poly(palette.snowcap, 133, 46, 146, 32, 144, 38, 142, 38, 142, 40, 139, 41, 139, 43, 137, 43);
+    poly(palette.shadow,
       146, 33, 149, 39, 152, 37, 154, 43, 157, 45, 158, 50, 152, 44, 154, 52,
       147, 40, 144, 43
     );
-    poly("#805469",
+    poly(palette.crag,
       116, 68, 137, 53, 140, 52, 146, 45, 143, 54, 139, 56, 137, 59, 136, 56,
       130, 62, 126, 62
     );
-    poly("#313049",
+    poly(palette.slope,
       96, 75, 116, 63, 122, 66, 130, 60, 133, 61, 141, 58, 154, 63, 166, 55,
       192, 76, 192, 95, 92, 97
     );
-    poly("#282535",
+    poly(palette.hill,
       0, 74, 15, 64, 29, 69, 64, 58, 82, 72, 115, 68, 134, 72, 148, 66,
       162, 60, 172, 57, 185, 63, 192, 67, 192, 100, 0, 100
     );
@@ -217,16 +262,26 @@ window.createAlmatyScene = function createAlmatyScene(scene, booksCanvas, reader
     dot(169, 48, light);
     poly("#251d2c", 165, 61, 168, 45, 172, 61);
     stroke(166, 56, 167, 47, "#b16e67");
-    for (let i = 0; i < 93; i++) dot(100 + noise() * 82, 68 + noise() * 12, noise() < 0.43 ? "#c36342" : "#ffba6a");
+    houseLights = [];
+    brush.globalAlpha = .25 + lightState.lamps * .75;
+    for (let i = 0; i < 93; i++) dot(100 + noise() * 82, 68 + noise() * 12, noise() < 0.43 ? palette.glass : light);
+    brush.globalAlpha = 1;
     for (let j = 0; j < 3; j++) {
       for (let x = 0; x < 192; ) {
         const y = Math.floor(71 + j * 7 + noise() * 9),
           w = Math.floor(noise() * 8) + 3;
-        box(x, y, w, 98 - y, ["#41303c", "#302231", "#211b23"][j]);
-        if (noise() > 0.5) box(x + 2, y - 2, 1, 2, plum);
+        box(x, y, w, 98 - y, [palette.houses, palette.roofs, palette.street][j]);
+        if (noise() > 0.5) box(x + 2, y - 2, 1, 2, palette.hill);
         for (let a = x + 1; a < x + w - 1; a += 2) {
           for (let b = y + 1; b < 98; b += 3) {
-            if (noise() > 0.66) dot(a, b, noise() < 0.46 ? ochre : light);
+            const threshold = noise();
+            if (threshold < .48) continue;
+            const warm = noise() < .46;
+            dot(a, b, palette.glass + "72");
+            brush.globalAlpha = Math.min(1, Math.max(0, (lightState.lamps - (1 - threshold) * 1.55) * 7));
+            dot(a, b, warm ? ochre : light);
+            brush.globalAlpha = 1;
+            if (a > 119 && a < 171 && b < 83 && noise() > .62) houseLights.push([a, b]);
           }
         }
         x += w + 1;
@@ -240,33 +295,50 @@ window.createAlmatyScene = function createAlmatyScene(scene, booksCanvas, reader
       [174, 76, 4],
       [118, 67, 4]
     ]) {
-      box(x, y, 1, 101 - y, black);
+      box(x, y, 1, 101 - y, palette.pine);
       for (let a = 1; a < 6; a++) {
         const n = Math.round(a * r * 0.21);
-        poly("#19171f", x - n, y + a * 4 + 3, x, y + (a - 1) * 4, x + n + 1, y + a * 4 + 3);
+        poly(palette.pine, x - n, y + a * 4 + 3, x, y + (a - 1) * 4, x + n + 1, y + a * 4 + 3);
       }
     }
-    const mist = brush.createLinearGradient(0, 0, 192, 0);
-    const edges = [
-      [0, 0],
-      [0.06, 0.02],
-      [0.14, 0.68],
-      [0.24, 1],
-      [0.77, 1],
-      [0.89, 0.93],
-      [0.96, 0.21],
-      [1, 0]
-    ];
-    edges.forEach(([p, c]) => mist.addColorStop(p, "rgba(0,0,0," + c + ")"));
-    brush.globalCompositeOperation = "destination-in";
-    box(0, 0, 192, 100, mist);
-    brush.globalCompositeOperation = "source-over";
-    for (let i = 0; i < 50; i++) {
-      const x = 14 + noise() * 25,
-        y = 21 + noise() * 56;
-      const color = noise() < 0.6 ? "#f5984955" : "#ffc86982";
-      if (!ink) dot(x, y, color);
+    stroke(102, 72, 166, 51, "#211c27a0");
+    stroke(166, 50, 166, 57, palette.hill);
+    bevel(161, 54, 10, 4, 1, palette.hill);
+    box(163, 55, 4, 1, light);
+  }
+
+  function cableCar() {
+    const x = Math.round(136 + Math.sin(time * .105) * 27);
+    const y = Math.round(72 - (x - 102) * 21 / 64);
+    box(x, y, 1, 4, black);
+    box(x - 1, y, 3, 1, black);
+    bevel(x - 5, y + 3, 11, 8, 2, black);
+    bevel(x - 4, y + 4, 9, 6, 1, "#e05533");
+    box(x - 3, y + 5, 3, 2, light);
+    box(x + 1, y + 5, 3, 2, light);
+    box(x - 3, y + 9, 6, 1, "#8b3432");
+  }
+
+  // A soft edge around the window, kept off the desk and CRT.
+  function windowMask() {
+    const mask = document.createElement("canvas");
+    mask.width = 192;
+    mask.height = 145;
+    const ctx = mask.getContext("2d");
+    const haze = ctx.createLinearGradient(0, 0, 192, 0);
+    for (const [p, alpha] of [[0, 0], [.06, .01], [.15, .68], [.27, 1], [.78, 1], [.88, .94], [.97, .08], [1, 0]]) {
+      haze.addColorStop(p, "rgba(0,0,0," + alpha + ")");
     }
+    ctx.fillStyle = haze;
+    ctx.fillRect(0, 0, 192, 145);
+    ctx.globalCompositeOperation = "destination-in";
+    const top = ctx.createLinearGradient(0, 0, 0, 145);
+    for (const [p, alpha] of [[0, 0], [.06, .38], [.15, .98], [.32, 1], [.71, 1], [.79, 0]]) {
+      top.addColorStop(p, "rgba(0,0,0," + alpha + ")");
+    }
+    ctx.fillStyle = top;
+    ctx.fillRect(0, 0, 192, 145);
+    return mask;
   }
 
   function table() {
@@ -465,15 +537,33 @@ window.createAlmatyScene = function createAlmatyScene(scene, booksCanvas, reader
     brush.putImageData(pixels, 0, 0);
   }
 
+  function layer(canvas) {
+    brush = canvas.getContext("2d");
+    brush.setTransform(1, 0, 0, 1, 0, headroom);
+    brush.clearRect(0, -headroom, canvas.width, canvas.height);
+  }
+
   function paintBackdrop() {
     seed = 91;
-    brush = background.getContext("2d");
-    brush.clearRect(0, 0, background.width, background.height);
+    layer(background);
     sky();
+    layer(landscape);
+    mountains();
+    layer(desk);
+    seed = 427;
     table();
     crt();
     stillLife();
+    // Reflected daylight on the case and the spine of the top book.
+    brush.globalCompositeOperation = "source-atop";
+    brush.globalAlpha = 1 - lightState.night;
+    aura(lightState.sunX, 28, 58, palette.snowcap + "77");
+    aura(146, 77, 26, palette.middle + "4a");
+    brush.globalAlpha = 1;
+    brush.globalCompositeOperation = "source-over";
+  }
 
+  function paintIcons() {
     for (const [canvas, draw] of [
       [booksCanvas, shelf],
       [readerCanvas, reader]
@@ -485,20 +575,14 @@ window.createAlmatyScene = function createAlmatyScene(scene, booksCanvas, reader
     }
   }
 
-  function nightLights() {
-    for (const [x, y] of stars) {
-      const twinkle = Math.sin(time * 1.9 + x);
-      if (twinkle > 0.5) {
-        brush.globalAlpha = twinkle - 0.5;
-        box(x - 2, y, 5, 1, light);
-        box(x, y - 3, 1, 7, light);
-      }
+  function cityLights() {
+    for (const [x, y] of houseLights) {
+      const warmth = heart ? .88 : lightState.lamps;
+      brush.globalAlpha = warmth * (.54 + .42 * Math.sin(time * .67 + x * y));
+      aura(x, y, heart ? 5 : 3, "#ff9b3852");
+      dot(x, y, cream);
     }
-    for (const [x, y] of windows) {
-      brush.globalAlpha = 0.56 + 0.4 * Math.sin(time * 1.3 + x);
-      dot(x, y, light);
-    }
-    brush.globalAlpha = 0.5 + 0.5 * Math.cos(time * 2);
+    brush.globalAlpha = .5 + .5 * Math.cos(time * 2);
     aura(168, 24, 4, "#ff5d3abd");
     dot(168, 24, cream);
     brush.globalAlpha = 1;
@@ -554,9 +638,17 @@ window.createAlmatyScene = function createAlmatyScene(scene, booksCanvas, reader
 
   function frame() {
     brush = screen;
-    brush.clearRect(0, 0, scene.width, scene.height);
-    brush.drawImage(background, 0, 0);
-    if (motion) nightLights();
+    brush.clearRect(0, -headroom, scene.width, scene.height);
+    brush.drawImage(background, 0, -headroom);
+    clouds();
+    flight();
+    brush.drawImage(landscape, 0, -headroom);
+    cityLights();
+    cableCar();
+    brush.globalCompositeOperation = "destination-in";
+    brush.drawImage(landscapeMask, 0, -headroom);
+    brush.globalCompositeOperation = "source-over";
+    brush.drawImage(desk, 0, -headroom);
     steam();
     terminal();
     if (ink) printOnPaper();
@@ -565,7 +657,7 @@ window.createAlmatyScene = function createAlmatyScene(scene, booksCanvas, reader
   // Ten frames per second suit these tiny sprites. Don't wake up the
   // animation timer when the page or the illustration itself isn't visible.
   function syncTimer() {
-    const running = motion && visible && !document.hidden && !destroyed;
+    const running = motion && visible && !document.hidden && !destroyed && !document.querySelector('#room')?.open;
     if (running && timer === null) {
       timer = window.setInterval(() => {
         time += 0.1;
@@ -585,14 +677,21 @@ window.createAlmatyScene = function createAlmatyScene(scene, booksCanvas, reader
     });
   observer?.observe(scene);
   document.addEventListener("visibilitychange", syncTimer);
+  const room = document.querySelector('#room');
+  const roomState = new MutationObserver(syncTimer);
+  if (room) roomState.observe(room, { attributes: true, attributeFilter: ['open'] });
 
-  function update(options) {
+  function update({ light, ink: paper, motion: animate }) {
     if (destroyed) return;
-    const changed = ink !== options.ink;
-    ink = options.ink;
-    motion = !ink && options.motion;
+    const changed = ink !== paper;
+    const repaint = lightState !== light;
+    lightState = light;
+    palette = light.palette;
+    ink = paper;
+    motion = !ink && animate;
     if (!motion) time = 0;
-    if (changed) paintBackdrop();
+    if (changed) paintIcons();
+    if (repaint) paintBackdrop();
     frame();
     syncTimer();
   }
@@ -608,9 +707,9 @@ window.createAlmatyScene = function createAlmatyScene(scene, booksCanvas, reader
     destroyed = true;
     syncTimer();
     observer?.disconnect();
+    roomState.disconnect();
     document.removeEventListener("visibilitychange", syncTimer);
   }
 
-  update({ ink: false, motion: false });
   return { update, surprise, destroy };
 };

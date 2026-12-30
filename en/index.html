@@ -22,7 +22,13 @@
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <script src="../assets/boot.js"></script>
   <link rel="stylesheet" href="../assets/home.css">
+  <link rel="stylesheet" href="../assets/room.css">
+  <script defer src="../assets/sun.js"></script>
+  <script defer src="../assets/daylight.js"></script>
   <script defer src="../assets/scene.js"></script>
+  <script defer src="../assets/room-art.js"></script>
+  <script defer src="../assets/room-sides.js"></script>
+  <script defer src="../assets/room.js"></script>
   <script defer src="../assets/home.js"></script>
 </head>
 <body>
@@ -67,13 +73,40 @@
           <aside id="signal"><strong>[1]</strong> I used to write drivers for equipment that monitors TV signal quality. The scanlines on this site are there on purpose.</aside>
           <p>That’s how <a class="ref" href="#viy">Viy<sup>[2]</sup></a> came to haunt my e‑reader.</p>
           <aside id="viy"><strong>[2]</strong> On a BOOX Picco, you can read Gogol’s story. Or you can play a horse thief with three nights to unravel the young lady’s secret in FolioInk’s game “Viy. The Black Book”.</aside>
+          <p class="welcome" hidden>
+            <button type="button" aria-label="Change the picture on the monitor" title="Change the picture on the monitor" aria-pressed="false">
+              <svg viewBox="0 0 13 11" aria-hidden="true"><path d="M2 0h3v1h1v1h1V1h1V0h3v1h1v1h1v4h-1v1h-1v1h-1v1H9v1H8v1H5v-1H4V9H3V8H2V7H1V6H0V2h1V1h1z"/></svg>
+            </button>
+            <span></span>
+          </p>
+          <button type="button" class="enter-room" aria-haspopup="dialog" aria-controls="room" hidden>Enter the room →</button>
         </div>
         <figure>
           <img class="fallback" src="../assets/almaty.png" width="768" height="524" alt="Evening in Almaty. An old computer, a stack of books and a mug of hot tea against a backdrop of snowy mountains.">
-          <button type="button" id="scene" aria-label="Change the picture on the monitor" aria-describedby="scene-description" title="Change the picture on the monitor" aria-pressed="false" hidden>
-            <canvas width="192" height="131" aria-hidden="true"></canvas>
+          <button type="button" id="scene" aria-label="Enter the room" aria-describedby="scene-description" aria-haspopup="dialog" aria-controls="room" hidden>
+            <canvas width="192" height="145" aria-hidden="true"></canvas>
           </button>
-          <figcaption class="sr-only" id="scene-description">Evening in Almaty. An old computer, a stack of books and a mug of hot tea against a backdrop of snowy mountains.</figcaption>
+          <figcaption>
+            <span class="sr-only" id="scene-description">Evening in Almaty. An old computer, a stack of books and a mug of hot tea against a backdrop of snowy mountains.</span>
+            <div class="sky-picker" role="group" aria-label="Time of day outside the window" hidden>
+              <button type="button" data-sky="live" aria-label="Now in Almaty" title="Now in Almaty" aria-pressed="true">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4v4l3 2"/></svg>
+                Now
+              </button>
+              <button type="button" data-sky="dawn" data-note="I’ve put the kettle on. Let’s watch the first light reach the mountains while we wait." data-view="Dawn in Almaty. The snowy peaks behind an old monitor turn pink. Steam curls up from a mug." aria-label="Dawn" title="Dawn" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18h20M6 21h12M6 18a6 6 0 0 1 12 0M12 9V2m-3 3 3-3 3 3M3 10l2 2m14 0 2-2"/></svg>
+              </button>
+              <button type="button" data-sky="day" data-note="Take the window seat. We’ve got time for a page or two." data-view="Daytime in Almaty. Mountains and a cable car outside the window. A computer, books and tea on the desk." aria-label="Day" title="Day" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+              </button>
+              <button type="button" data-sky="dusk" data-note="If it’s been a long day, stay for tea. We don’t have to talk." data-view="Sunset in Almaty. Beyond the monitor and books the first windows light up below the mountains." aria-label="Sunset" title="Sunset" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18h20M6 21h12M6 18a6 6 0 0 1 12 0M12 2v7M9 6l3 3 3-3M3 10l2 2m14 0 2-2"/></svg>
+              </button>
+              <button type="button" data-sky="night" data-note="I’ll mark our place. The sun will be back at this window in the morning." data-view="A starry night in Almaty. Windows glow behind the old monitor. Books and a mug of tea sit on the desk." aria-label="Night" title="Night" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11zM18 2v6m-3-3h6"/></svg>
+              </button>
+            </div>
+          </figcaption>
         </figure>
       </section>
       <section aria-labelledby="projects">
@@ -108,5 +141,16 @@
   </div>
   <div class="glass" aria-hidden="true"></div>
   <div class="beam" aria-hidden="true"></div>
+  <dialog id="room" aria-label="An evening in Almaty, 1998">
+    <div class="interior">
+      <canvas id="furniture" aria-hidden="true"></canvas>
+      <div id="tube">
+        <div class="desktop" aria-live="polite"></div>
+      </div>
+    </div>
+    <canvas class="approach" width="192" height="145" aria-hidden="true"></canvas>
+    <button type="button" class="leave" autofocus>← Back to the page</button>
+  </dialog>
+  <script type="application/json" id="stories">{"enter":"Enter the room","exit":"Back to the page","room":"An evening in Almaty, 1998","welcome":"Come in. The tea’s still hot.","cat":"Pet the cat","shelf":"Home library","reader":"Pocket e-reader","back":"Back","next":"Next","prev":"Previous","project":"Project website","libraryIntro":"Foliowake turns your folders of books into a library. Pick a book from the shelf.","inkIntro":"With FolioInk on a BOOX Picco, you can read a footnote without losing your place.","light":"Desk lamp","note":"Footnote","books":[{"title":"Two Teacups","first":"Mum kept two fine china cups in the [cabinet]. For guests. We drank our tea from mugs.","second":"One morning I stepped outside and rang the bell. “Mum, it’s me. I’m your guest today.”","note":"The clay hedgehog I made in first grade guarded the sugar bowl."},{"title":"Side A","first":"The tape was blank. The [label] read “Sounds of Our Courtyard, Summer ’98”.","second":"“What sounds?” My brother held up a mic. “You get on the swing. I’ll record the squeak.”","note":"The caretaker’s dog got top billing."},{"title":"Five Forty","first":"Grandad had been retired for a year. He still set his [alarm] for 5:40 every morning.","second":"At 5:45 Mum drove the first tram past our flat. He waved. “Grandad, wake me up tomorrow too.”","note":"The clock ran three minutes fast. Grandad said it just got excited."}]}</script>
 </body>
 </html>

@@ -22,7 +22,13 @@
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <script src="../assets/boot.js"></script>
   <link rel="stylesheet" href="../assets/home.css">
+  <link rel="stylesheet" href="../assets/room.css">
+  <script defer src="../assets/sun.js"></script>
+  <script defer src="../assets/daylight.js"></script>
   <script defer src="../assets/scene.js"></script>
+  <script defer src="../assets/room-art.js"></script>
+  <script defer src="../assets/room-sides.js"></script>
+  <script defer src="../assets/room.js"></script>
   <script defer src="../assets/home.js"></script>
 </head>
 <body>
@@ -67,13 +73,40 @@
           <aside id="signal"><strong>[1]</strong> Я писал драйверы для приборов, которые следят за качеством телеэфира. А полоски на этом сайте добавил специально.</aside>
           <p>Так в моей читалке и завёлся <a class="ref" href="#viy">Вий<sup>[2]</sup></a>.</p>
           <aside id="viy"><strong>[2]</strong> На BOOX Picco можно открыть повесть Гоголя. А можно выбрать конокрада и за три ночи разгадать тайну панночки. Это игра «Вий. Чёрная книга» в FolioInk.</aside>
+          <p class="welcome" hidden>
+            <button type="button" aria-label="Сменить картинку на мониторе" title="Сменить картинку на мониторе" aria-pressed="false">
+              <svg viewBox="0 0 13 11" aria-hidden="true"><path d="M2 0h3v1h1v1h1V1h1V0h3v1h1v1h1v4h-1v1h-1v1h-1v1H9v1H8v1H5v-1H4V9H3V8H2V7H1V6H0V2h1V1h1z"/></svg>
+            </button>
+            <span></span>
+          </p>
+          <button type="button" class="enter-room" aria-haspopup="dialog" aria-controls="room" hidden>Войти в комнату →</button>
         </div>
         <figure>
           <img class="fallback" src="../assets/almaty.png" width="768" height="524" alt="Вечер в Алматы. На фоне заснеженных гор старый компьютер, стопка книг и кружка горячего чая.">
-          <button type="button" id="scene" aria-label="Сменить картинку на мониторе" aria-describedby="scene-description" title="Сменить картинку на мониторе" aria-pressed="false" hidden>
-            <canvas width="192" height="131" aria-hidden="true"></canvas>
+          <button type="button" id="scene" aria-label="Войти в комнату" aria-describedby="scene-description" aria-haspopup="dialog" aria-controls="room" hidden>
+            <canvas width="192" height="145" aria-hidden="true"></canvas>
           </button>
-          <figcaption class="sr-only" id="scene-description">Вечер в Алматы. На фоне заснеженных гор старый компьютер, стопка книг и кружка горячего чая.</figcaption>
+          <figcaption>
+            <span class="sr-only" id="scene-description">Вечер в Алматы. На фоне заснеженных гор старый компьютер, стопка книг и кружка горячего чая.</span>
+            <div class="sky-picker" role="group" aria-label="Время суток за окном" hidden>
+              <button type="button" data-sky="live" aria-label="Сейчас в Алматы" title="Сейчас в Алматы" aria-pressed="true">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4v4l3 2"/></svg>
+                Сейчас
+              </button>
+              <button type="button" data-sky="dawn" data-note="Я поставил чайник. Пока закипает, давай посмотрим, как светлеют горы." data-view="Первый свет над Алматы. За старым монитором розовеют снежные вершины. Над кружкой вьётся пар." aria-label="Рассвет" title="Рассвет" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18h20M6 21h12M6 18a6 6 0 0 1 12 0M12 9V2m-3 3 3-3 3 3M3 10l2 2m14 0 2-2"/></svg>
+              </button>
+              <button type="button" data-sky="day" data-note="Садись у окна. Пару страниц мы с тобой точно успеем прочитать." data-view="День в Алматы. За окном видны горы и канатная дорога. На столе компьютер, книги и чай." aria-label="День" title="День" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+              </button>
+              <button type="button" data-sky="dusk" data-note="Если день был тяжёлый, оставайся на чай. Можно просто помолчать." data-view="Закат над Алматы. За монитором и стопкой книг видны горы и первые огни домов." aria-label="Закат" title="Закат" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18h20M6 21h12M6 18a6 6 0 0 1 12 0M12 2v7M9 6l3 3 3-3M3 10l2 2m14 0 2-2"/></svg>
+              </button>
+              <button type="button" data-sky="night" data-note="Я положу закладку. Утром в это окно снова заглянет солнце." data-view="Звёздная ночь в Алматы. За старым монитором светятся окна домов, на столе книги и кружка чая." aria-label="Ночь" title="Ночь" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11zM18 2v6m-3-3h6"/></svg>
+              </button>
+            </div>
+          </figcaption>
         </figure>
       </section>
       <section aria-labelledby="projects">
@@ -108,5 +141,16 @@
   </div>
   <div class="glass" aria-hidden="true"></div>
   <div class="beam" aria-hidden="true"></div>
+  <dialog id="room" aria-label="Вечер в Алматы, 1998">
+    <div class="interior">
+      <canvas id="furniture" aria-hidden="true"></canvas>
+      <div id="tube">
+        <div class="desktop" aria-live="polite"></div>
+      </div>
+    </div>
+    <canvas class="approach" width="192" height="145" aria-hidden="true"></canvas>
+    <button type="button" class="leave" autofocus>← Вернуться на страницу</button>
+  </dialog>
+  <script type="application/json" id="stories">{"enter":"Войти в комнату","exit":"Вернуться на страницу","room":"Вечер в Алматы, 1998","welcome":"Заходи. Чай ещё горячий.","cat":"Погладить кота","shelf":"Домашняя библиотека","reader":"Карманная читалка","back":"Назад","next":"Дальше","prev":"К началу","project":"Сайт проекта","libraryIntro":"В Foliowake твои папки с книгами становятся библиотекой. Выбирай книгу с полки.","inkIntro":"В FolioInk на BOOX Picco можно прочитать сноску прямо там, где ты её встретил.","light":"Настольная лампа","note":"Сноска","books":[{"title":"Две чашки","first":"Мама хранила в [серванте] две тонкие фарфоровые чашки. Для гостей. Мы пили чай из кружек.","second":"Однажды утром я вышел на лестницу и позвонил в дверь. «Мам, это я. Я к тебе в гости».","note":"Мой пластилиновый ёж с первого класса сторожил сахарницу."},{"title":"Сторона А","first":"Кассета была пустая. На [наклейке] было написано «Звуки нашего двора. Лето 98-го».","second":"«А где звуки?» Брат поднял микрофон. «Ты садись на качели. Я запишу, как они скрипят».","note":"В списке исполнителей первым стоял пёс нашего дворника."},{"title":"Пять сорок","first":"Дед уже год как вышел на пенсию. А [будильник] всё равно ставил на пять сорок утра.","second":"В 5:45 мама вела мимо дома первый трамвай. Дед махал ей из окна. «Дед, завтра и меня разбуди».","note":"Будильник спешил на три минуты. Дед говорил, что он просто волнуется."}]}</script>
 </body>
 </html>

@@ -163,7 +163,60 @@ aside {
 }
 figure { width: 100%; justify-self: center; }
 canvas, .fallback { display: block; image-rendering: pixelated; width: 100%; height: auto; }
-#scene { display: block; width: 100%; }
+#scene { display: block; width: 100%; position: relative; cursor: zoom-in; }
+.enter-room {
+  font: bold clamp(15px, 1.55vw, 17px)/1.2 var(--mono);
+  min-height: 42px;
+  margin: .25em 0 0 1.65em;
+}
+.enter-room:hover { text-decoration: underline; text-underline-offset: .25em; }
+.illustrated .intro { padding-block: clamp(18px, 2.4vw, 32px); }
+.welcome {
+  display: flex;
+  gap: .75em;
+  align-items: baseline;
+  color: var(--muted);
+}
+.letter .welcome { margin-top: 1.6em; font-size: var(--project-size); }
+.welcome > span { display: grid; }
+.welcome span span { grid-area: 1/1; }
+.welcome button { position: relative; flex-shrink: 0; }
+.welcome button::before { position: absolute; content: ""; inset: -13px; }
+.welcome button svg { width: .88em; height: .84em; fill: var(--amber); stroke: none; }
+.welcome.lit { color: var(--amber); }
+[data-motion=on][data-mode=crt] .lit svg { animation: pulse 1.57s ease-in-out infinite; }
+@keyframes pulse {
+  0%, 100% { transform: scale(1.18); filter: drop-shadow(0 0 5px #ff8b43ae); }
+  45%, 80% { transform: scale(1); }
+}
+.sky-picker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.sky-picker button {
+  color: inherit;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+.sky-picker button[data-sky=live] { width: auto; padding: 0 10px; gap: .45em; font-size: 14px; }
+.sky-picker button[data-sky=live] svg { width: 16px; }
+.sky-picker svg { width: 21px; height: 21px; stroke-linecap: round; }
+.sky-picker button[aria-pressed=true], .sky-picker button:hover { color: var(--amber); }
+.sky-picker button[aria-pressed=true]::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  height: 2px;
+  width: calc(100% - 20px);
+  background: currentColor;
+}
 
 /* A shelf of two, no card chrome. */
 h2 {

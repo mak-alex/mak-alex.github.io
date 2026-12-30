@@ -1,0 +1,113 @@
+{
+  "en": {
+    "enter": "Enter the room",
+    "exit": "Back to the page",
+    "room": "An evening in Almaty, 1998",
+    "welcome": "Come in. The tea’s still hot.",
+    "cat": "Pet the cat",
+    "shelf": "Home library",
+    "reader": "Pocket e-reader",
+    "back": "Back",
+    "next": "Next",
+    "prev": "Previous",
+    "project": "Project website",
+    "libraryIntro": "Foliowake turns your folders of books into a library. Pick a book from the shelf.",
+    "inkIntro": "With FolioInk on a BOOX Picco, you can read a footnote without losing your place.",
+    "light": "Desk lamp",
+    "note": "Footnote",
+    "books": [
+      {
+        "title": "Two Teacups",
+        "first": "Mum kept two fine china cups in the [cabinet]. For guests. We drank our tea from mugs.",
+        "second": "One morning I stepped outside and rang the bell. “Mum, it’s me. I’m your guest today.”",
+        "note": "The clay hedgehog I made in first grade guarded the sugar bowl."
+      },
+      {
+        "title": "Side A",
+        "first": "The tape was blank. The [label] read “Sounds of Our Courtyard, Summer ’98”.",
+        "second": "“What sounds?” My brother held up a mic. “You get on the swing. I’ll record the squeak.”",
+        "note": "The caretaker’s dog got top billing."
+      },
+      {
+        "title": "Five Forty",
+        "first": "Grandad had been retired for a year. He still set his [alarm] for 5:40 every morning.",
+        "second": "At 5:45 Mum drove the first tram past our flat. He waved. “Grandad, wake me up tomorrow too.”",
+        "note": "The clock ran three minutes fast. Grandad said it just got excited."
+      }
+    ]
+  },
+  "ru": {
+    "enter": "Войти в комнату",
+    "exit": "Вернуться на страницу",
+    "room": "Вечер в Алматы, 1998",
+    "welcome": "Заходи. Чай ещё горячий.",
+    "cat": "Погладить кота",
+    "shelf": "Домашняя библиотека",
+    "reader": "Карманная читалка",
+    "back": "Назад",
+    "next": "Дальше",
+    "prev": "К началу",
+    "project": "Сайт проекта",
+    "libraryIntro": "В Foliowake твои папки с книгами становятся библиотекой. Выбирай книгу с полки.",
+    "inkIntro": "В FolioInk на BOOX Picco можно прочитать сноску прямо там, где ты её встретил.",
+    "light": "Настольная лампа",
+    "note": "Сноска",
+    "books": [
+      {
+        "title": "Две чашки",
+        "first": "Мама хранила в [серванте] две тонкие фарфоровые чашки. Для гостей. Мы пили чай из кружек.",
+        "second": "Однажды утром я вышел на лестницу и позвонил в дверь. «Мам, это я. Я к тебе в гости».",
+        "note": "Мой пластилиновый ёж с первого класса сторожил сахарницу."
+      },
+      {
+        "title": "Сторона А",
+        "first": "Кассета была пустая. На [наклейке] было написано «Звуки нашего двора. Лето 98-го».",
+        "second": "«А где звуки?» Брат поднял микрофон. «Ты садись на качели. Я запишу, как они скрипят».",
+        "note": "В списке исполнителей первым стоял пёс нашего дворника."
+      },
+      {
+        "title": "Пять сорок",
+        "first": "Дед уже год как вышел на пенсию. А [будильник] всё равно ставил на пять сорок утра.",
+        "second": "В 5:45 мама вела мимо дома первый трамвай. Дед махал ей из окна. «Дед, завтра и меня разбуди».",
+        "note": "Будильник спешил на три минуты. Дед говорил, что он просто волнуется."
+      }
+    ]
+  },
+  "kk": {
+    "enter": "Бөлмеге кіру",
+    "exit": "Бетке оралу",
+    "room": "Алматыдағы кеш, 1998 жыл",
+    "welcome": "Кіре ғой. Шай әлі ыстық.",
+    "cat": "Мысықты сипау",
+    "shelf": "Үй кітапханасы",
+    "reader": "Қалталық ридер",
+    "back": "Артқа",
+    "next": "Келесі",
+    "prev": "Алдыңғы",
+    "project": "Жоба сайты",
+    "libraryIntro": "Foliowake кітаптарың сақталған қалталарды кітапханаға айналдырады. Сөреден кітап таңда.",
+    "inkIntro": "BOOX Picco-дағы FolioInk арқылы түсіндірмені сол беттен шықпай оқи аласың.",
+    "light": "Үстел шамы",
+    "note": "Түсіндірме",
+    "books": [
+      {
+        "title": "Екі кесе",
+        "first": "Анам [сервантта] екі жұқа кесе сақтайтын. Қонаққа деп. Өзіміз шайды саптыаяқпен ішетінбіз.",
+        "second": "Бір күні таңертең сыртқа шығып, қоңырауды бастым. «Анашым, бұл мен ғой. Саған қонаққа келдім».",
+        "note": "Бірінші сыныпта ермексаздан жасаған кірпім қант салғышты күзететін."
+      },
+      {
+        "title": "А беті",
+        "first": "Кассета бос еді. [Сыртында] «Біздің ауланың үні. 98-дің жазы» деп жазылыпты.",
+        "second": "«Үні қайда?» Ағам микрофонды көтерді. «Сен әткеншек теп. Мен сықырын жазып алайын».",
+        "note": "Орындаушылар тізімінде бірінші болып аула сыпырушының иті тұр еді."
+      },
+      {
+        "title": "Таңғы бес қырық",
+        "first": "Атам зейнетке шыққалы бір жыл өтсе де, [оятқышын] таңғы бес қырыққа қоятын.",
+        "second": "5:45-те анам алғашқы трамвайды айдап өтетін. Атам терезеден қол бұлғайтын. «Ата, ертең мені де оятшы».",
+        "note": "Сағат үш минут алда жүретін. Атам «Ол да толқып жүр ғой» дейтін."
+      }
+    ]
+  }
+}

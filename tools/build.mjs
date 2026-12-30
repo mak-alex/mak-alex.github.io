@@ -4,6 +4,7 @@ import { pixelTitle } from './type.mjs';
 const root = new URL('../', import.meta.url);
 const read = name => readFileSync(new URL(name, root), 'utf8');
 const layout = read('tools/page.html');
+const rooms = JSON.parse(read('content/room.json'));
 const check = process.argv.includes('--check');
 const languages = {
   en: ['English', 'EN', 'en_US'],
@@ -23,12 +24,19 @@ function note(text, target, n) {
 function render(lang, entry = false) {
   const base = entry ? './' : '../';
   const copy = JSON.parse(read(`content/${lang}.json`));
+  const room = rooms[lang];
+  if (room.books.length !== 3) throw new Error('Expected three stories in ' + lang);
+  room.books.forEach(book => note(book.first, 'footnote', 1));
   for (const [key, text] of Object.entries(copy)) {
     if (!text.trim()) throw new Error(`Empty ${lang} value for ${key}`);
   }
   const data = {
     ...Object.fromEntries(Object.entries(copy).map(([key, text]) => [key, escape(text)])),
     entry, lang, base,
+    enter: escape(room.enter),
+    exit: escape(room.exit),
+    room: escape(room.room),
+    roomData: JSON.stringify(room).replaceAll('<', '\\u003c'),
     site: 'https://mak-alex.github.io',
     locale: languages[lang][2],
     projectPath: lang === 'en' ? '' : lang + '/',

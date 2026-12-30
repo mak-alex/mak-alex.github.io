@@ -22,7 +22,13 @@
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <script src="../assets/boot.js"></script>
   <link rel="stylesheet" href="../assets/home.css">
+  <link rel="stylesheet" href="../assets/room.css">
+  <script defer src="../assets/sun.js"></script>
+  <script defer src="../assets/daylight.js"></script>
   <script defer src="../assets/scene.js"></script>
+  <script defer src="../assets/room-art.js"></script>
+  <script defer src="../assets/room-sides.js"></script>
+  <script defer src="../assets/room.js"></script>
   <script defer src="../assets/home.js"></script>
 </head>
 <body>
@@ -67,13 +73,40 @@
           <aside id="signal"><strong>[1]</strong> Кезінде телехабар сапасын бақылайтын аспаптарға драйвер жазғанмын. Ал мына сайттағы жолақтарды әдейі қостым.</aside>
           <p>Сөйтіп, электронды кітабыма <a class="ref" href="#viy">Вий<sup>[2]</sup></a> қоныстанды.</p>
           <aside id="viy"><strong>[2]</strong> BOOX Picco-да Гогольдің повесін оқуға болады. Ал FolioInk-тегі «Вий. Қара кітап» ойынында жылқы ұрысының рөліне еніп, үш түнде панночканың құпиясын аша аласың.</aside>
+          <p class="welcome" hidden>
+            <button type="button" aria-label="Монитордағы суретті өзгерту" title="Монитордағы суретті өзгерту" aria-pressed="false">
+              <svg viewBox="0 0 13 11" aria-hidden="true"><path d="M2 0h3v1h1v1h1V1h1V0h3v1h1v1h1v4h-1v1h-1v1h-1v1H9v1H8v1H5v-1H4V9H3V8H2V7H1V6H0V2h1V1h1z"/></svg>
+            </button>
+            <span></span>
+          </p>
+          <button type="button" class="enter-room" aria-haspopup="dialog" aria-controls="room" hidden>Бөлмеге кіру →</button>
         </div>
         <figure>
           <img class="fallback" src="../assets/almaty.png" width="768" height="524" alt="Алматыдағы кеш. Қарлы таулардың аясында ескі компьютер, бір десте кітап пен бір шыны ыстық шай тұр.">
-          <button type="button" id="scene" aria-label="Монитордағы суретті өзгерту" aria-describedby="scene-description" title="Монитордағы суретті өзгерту" aria-pressed="false" hidden>
-            <canvas width="192" height="131" aria-hidden="true"></canvas>
+          <button type="button" id="scene" aria-label="Бөлмеге кіру" aria-describedby="scene-description" aria-haspopup="dialog" aria-controls="room" hidden>
+            <canvas width="192" height="145" aria-hidden="true"></canvas>
           </button>
-          <figcaption class="sr-only" id="scene-description">Алматыдағы кеш. Қарлы таулардың аясында ескі компьютер, бір десте кітап пен бір шыны ыстық шай тұр.</figcaption>
+          <figcaption>
+            <span class="sr-only" id="scene-description">Алматыдағы кеш. Қарлы таулардың аясында ескі компьютер, бір десте кітап пен бір шыны ыстық шай тұр.</span>
+            <div class="sky-picker" role="group" aria-label="Тәулік мезгілін таңдау" hidden>
+              <button type="button" data-sky="live" aria-label="Қазір Алматыда" title="Қазір Алматыда" aria-pressed="true">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4v4l3 2"/></svg>
+                Қазір
+              </button>
+              <button type="button" data-sky="dawn" data-note="Шайға су қойдым. Су қайнағанша, тау басына күн түскенін бірге тамашалайық." data-view="Алматыда таң атып келеді. Ескі монитордың ар жағында қарлы шыңдар қызғылт түске боялды. Шайдың буы бұрқырап тұр." aria-label="Таң шапағы" title="Таң шапағы" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18h20M6 21h12M6 18a6 6 0 0 1 12 0M12 9V2m-3 3 3-3 3 3M3 10l2 2m14 0 2-2"/></svg>
+              </button>
+              <button type="button" data-sky="day" data-note="Терезе алдына жайғас. Бір-екі бет оқып үлгереміз." data-view="Алматыда күндіз. Терезеден таулар мен аспалы жол көрінеді. Үстелде компьютер, кітаптар мен шай тұр." aria-label="Күндіз" title="Күндіз" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+              </button>
+              <button type="button" data-sky="dusk" data-note="Күнің ауыр өтсе, шайға қал. Үндемей-ақ отырсақ та болады." data-view="Алматыда күн батып барады. Монитор мен кітаптардың ар жағында тау бөктеріндегі үйлердің шамдары жана бастады." aria-label="Күн батар шақ" title="Күн батар шақ" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18h20M6 21h12M6 18a6 6 0 0 1 12 0M12 2v7M9 6l3 3 3-3M3 10l2 2m14 0 2-2"/></svg>
+              </button>
+              <button type="button" data-sky="night" data-note="Бетбелгі салып қояйын. Таңертең осы терезеден тағы да күн түседі." data-view="Алматының жұлдызды түні. Ескі монитордың ар жағында үйлердің шамдары жанып тұр. Үстелде кітаптар мен бір шыны шай бар." aria-label="Түн" title="Түн" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11zM18 2v6m-3-3h6"/></svg>
+              </button>
+            </div>
+          </figcaption>
         </figure>
       </section>
       <section aria-labelledby="projects">
@@ -108,5 +141,16 @@
   </div>
   <div class="glass" aria-hidden="true"></div>
   <div class="beam" aria-hidden="true"></div>
+  <dialog id="room" aria-label="Алматыдағы кеш, 1998 жыл">
+    <div class="interior">
+      <canvas id="furniture" aria-hidden="true"></canvas>
+      <div id="tube">
+        <div class="desktop" aria-live="polite"></div>
+      </div>
+    </div>
+    <canvas class="approach" width="192" height="145" aria-hidden="true"></canvas>
+    <button type="button" class="leave" autofocus>← Бетке оралу</button>
+  </dialog>
+  <script type="application/json" id="stories">{"enter":"Бөлмеге кіру","exit":"Бетке оралу","room":"Алматыдағы кеш, 1998 жыл","welcome":"Кіре ғой. Шай әлі ыстық.","cat":"Мысықты сипау","shelf":"Үй кітапханасы","reader":"Қалталық ридер","back":"Артқа","next":"Келесі","prev":"Алдыңғы","project":"Жоба сайты","libraryIntro":"Foliowake кітаптарың сақталған қалталарды кітапханаға айналдырады. Сөреден кітап таңда.","inkIntro":"BOOX Picco-дағы FolioInk арқылы түсіндірмені сол беттен шықпай оқи аласың.","light":"Үстел шамы","note":"Түсіндірме","books":[{"title":"Екі кесе","first":"Анам [сервантта] екі жұқа кесе сақтайтын. Қонаққа деп. Өзіміз шайды саптыаяқпен ішетінбіз.","second":"Бір күні таңертең сыртқа шығып, қоңырауды бастым. «Анашым, бұл мен ғой. Саған қонаққа келдім».","note":"Бірінші сыныпта ермексаздан жасаған кірпім қант салғышты күзететін."},{"title":"А беті","first":"Кассета бос еді. [Сыртында] «Біздің ауланың үні. 98-дің жазы» деп жазылыпты.","second":"«Үні қайда?» Ағам микрофонды көтерді. «Сен әткеншек теп. Мен сықырын жазып алайын».","note":"Орындаушылар тізімінде бірінші болып аула сыпырушының иті тұр еді."},{"title":"Таңғы бес қырық","first":"Атам зейнетке шыққалы бір жыл өтсе де, [оятқышын] таңғы бес қырыққа қоятын.","second":"5:45-те анам алғашқы трамвайды айдап өтетін. Атам терезеден қол бұлғайтын. «Ата, ертең мені де оятшы».","note":"Сағат үш минут алда жүретін. Атам «Ол да толқып жүр ғой» дейтін."}]}</script>
 </body>
 </html>

@@ -5,9 +5,20 @@
   const motion = document.querySelector('#motion');
   const power = document.querySelector('#power');
   const picture = document.querySelector('#scene');
+  const picker = document.querySelector('.sky-picker');
+  const welcome = document.querySelector('.welcome');
+  const description = document.querySelector('#scene-description');
   const refs = document.querySelectorAll('.ref');
+  const greetings = new Map();
+  for (const option of picker.querySelectorAll('[data-note]')) {
+    const text = document.createElement('span');
+    text.textContent = option.dataset.note;
+    welcome.querySelector('span').append(text);
+    greetings.set(option.dataset.sky, text);
+  }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  let scene;
+  let scene, light;
+  let preview = 'live';
 
   for (const link of document.querySelectorAll('nav a')) {
     if (location.protocol === 'file:') link.href += 'index.html';
@@ -50,7 +61,7 @@
     power.disabled = !animate;
     if (!animate || ink) root.classList.remove('starting', 'restarting');
     document.querySelector('meta[name=theme-color]').content = ink ? '#f0ecdf' : '#181512';
-    scene?.update({ ink, motion: animate });
+    scene?.update({ ink, motion: animate, light });
   }
 
   function startup(replay) {
@@ -92,23 +103,56 @@
   const almaty = new Intl.DateTimeFormat(root.lang, {
     hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Asia/Almaty',
   });
+  function updateLight(now) {
+    if (!window.almatyLight || !window.almatySun) return;
+    const previous = light;
+    light = window.almatyLight(now, preview);
+    if (light.phase !== previous?.phase) {
+      const source = picker.querySelector('[data-sky="' + light.phase + '"]');
+      for (const [id, text] of greetings) text.style.visibility = id === light.phase ? 'visible' : 'hidden';
+      welcome.hidden = false;
+      description.textContent = source.dataset.view;
+    }
+    if (scene) applyDisplay();
+  }
+  let nextMinute;
   function tick() {
+    clearTimeout(nextMinute);
     const now = new Date();
     clock.dateTime = now.toISOString();
     clock.textContent = almaty.format(now);
-    setTimeout(tick, 60050 - now.getTime() % 60000);
+    if (preview === 'live') updateLight(now);
+    nextMinute = setTimeout(tick, 60050 - now.getTime() % 60000);
   }
   tick();
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) tick();
+  });
+  window.addEventListener('pageshow', event => { if (event.persisted) tick(); });
   document.querySelector('.controls').hidden = false;
   applyDisplay();
-  if (window.createAlmatyScene && picture.querySelector('canvas').getContext('2d', { willReadFrequently: true })) {
+  if (light && window.createAlmatyScene && picture.querySelector('canvas').getContext('2d', { willReadFrequently: true })) {
     scene = window.createAlmatyScene(picture.querySelector('canvas'), ...document.querySelectorAll('article canvas'));
     applyDisplay();
-    picture.addEventListener('click', () => {
-      picture.setAttribute('aria-pressed', String(scene.surprise()));
+    const heart = welcome.querySelector('button');
+    heart.addEventListener('click', () => {
+      const on = scene.surprise();
+      heart.setAttribute('aria-pressed', String(on));
+      welcome.classList.toggle('lit', on);
     });
+    picker.addEventListener('click', event => {
+      const option = event.target.closest('[data-sky]');
+      if (!option) return;
+      preview = option.dataset.sky;
+      for (const button of picker.querySelectorAll('button')) {
+        button.setAttribute('aria-pressed', String(button === option));
+      }
+      updateLight(new Date());
+    });
+    picker.hidden = false;
     root.classList.add('illustrated');
     picture.hidden = false;
     document.querySelector('.fallback').hidden = true;
+    window.connectRoom(picture);
   }
 })();
